@@ -1,0 +1,11 @@
+#room #offlineState{font-size:clamp(12px,1.22vw,18px);min-height:41px;padding:0 12px;border:1px solid #ffda8a60;color:#ffe5a4;background:#283854;border-radius:30px}
+#room #offlineState[data-state="ready"]{color:#99f4db;background:#13384a;border-color:#71dbc16e}
+#room #offlineState[data-state="web"]{color:#ffd0b4}
+#installHelp{background:#102748;color:#eaf1fd;padding:25px 28px;max-width:min(490px,90vw);border:1px solid #91b8d285;border-radius:25px;line-height:1.68;box-shadow:0 18px 60px #040f2ddd}
+#installHelp h2{font-size:21px;color:#ffe4a3}
+#installHelp p{margin:16px 0}
+#installHelp::backdrop{background:#061127c9;backdrop-filter:blur(7px)}
+#installHelp button{margin-right:10px}
+@media(max-width:900px){#room header{gap:4px}#room #language button{font-size:12px;padding-inline:7px}#room #destinations button{padding:0 5px;font-size:13px}#room #offlineState{padding:0 8px;font-size:12px}#room .brand{font-size:16px}#room:not(.school) #logBtn{font-size:13px;padding:0 6px}}
+@media(max-width:800px){#room header{padding-inline:1.2%}#room #logBtn svg{display:none}#room:not(.school) .brand{font-size:14px}}
+@media(max-width:735px){#room header{height:auto;min-height:100px}#room #offlineState{order:5}#room #language{margin-left:auto}}

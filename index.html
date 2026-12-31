@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1833">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="./lesson-assets.js" as="script" fetchpriority="high">
+<link rel="preload" href="./teacher.webp" as="image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="星光琴房"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>星光琴房 · 和小满一起学琴</title>
+<style>
+:root{--gold:#ffdb86;--mint:#88edd8;--paper:#f7faff;--soft:#c4d7f2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#06112a;color:var(--paper);font:16px/1.52 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button{color:inherit;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.48em;border:0;background:none;border-radius:14px;padding:0 14px;min-height:46px;touch-action:manipulation;white-space:nowrap;transition:background-color .14s,transform .12s}button[disabled]{opacity:.5;cursor:default}button:active:not(:disabled){transform:scale(.96)}button:focus-visible{outline:3px solid #79e6f5;outline-offset:-3px}svg{flex-shrink:0;vertical-align:middle}h1,h2,p{margin:0}b{color:var(--gold)}.icon{width:1.28em;height:1.28em}
+#room{position:relative;overflow:hidden;height:100vh;height:100dvh;min-height:600px;max-width:1760px;margin:auto;display:flex;flex-direction:column;background:#0a1937;--edge:clamp(24px,4.5vw,84px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:4px;position:relative;z-index:2;padding:env(safe-area-inset-top,0px) 2.5% 0;height:clamp(66px,8.8vh,88px);border-bottom:1px solid #96b5fe26;background:#091935}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:clamp(19px,1.9vw,30px);letter-spacing:.06em;white-space:nowrap}.brand svg{width:1.52em;color:var(--gold)}
+nav{display:flex;align-items:stretch;height:100%;justify-content:space-evenly;gap:clamp(3px,.6vw,16px)}
+nav button{position:relative;color:#c4d4ee;font-size:clamp(15px,1.32vw,21px);padding:0 clamp(7px,1vw,19px);border-radius:0}
+nav button.sel{background:linear-gradient(transparent,#5997ff24);color:var(--gold)}
+nav button.sel:after{content:'';position:absolute;bottom:0;left:9%;right:9%;height:3px;border-radius:4px;background:var(--gold);box-shadow:0 -2px 12px #ffcd5666}
+nav .done i{position:absolute;width:7px;height:7px;background:var(--mint);right:2px;top:24%;border-radius:8px}
+#logBtn{border:1px solid #ffffff28;background:#243558;color:var(--gold);font-variant-numeric:tabular-nums;min-height:44px;border-radius:25px}
+#logBtn .icon{fill:currentColor}
+#scene{position:relative;flex:1;isolation:isolate;display:flex;align-items:center;min-height:0;padding:10px var(--edge);background:#091c42}
+#scene:before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,#03153877 0%,#06193625 46%,transparent 68%);background-size:100% 100%,cover;background-position:center,center 54%}
+#scene:after{content:'';z-index:-1;position:absolute;inset:0;background:linear-gradient(transparent 77%,#05153683)}
+#sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+#sky i,.glint{position:absolute;animation:glow 3.4s ease-in-out infinite alternate;color:#fff3bf;text-shadow:0 0 12px #ffe072}
+@keyframes glow{from{opacity:.14;transform:scale(.6)}to{opacity:1;transform:scale(1.1)}}
+#copy{width:60%;font-size:clamp(16px,min(2vw,2.55vh),25px);text-shadow:0 2px 12px #052044}
+#caption{display:flex;align-items:center;gap:13px;font-size:.84em;font-weight:650;letter-spacing:.09em;color:var(--gold);margin-bottom:.68em}
+#dots{display:flex;gap:6px}#dots i{height:7px;width:7px;border-radius:5px;background:#cedffe5e}#dots .now{background:var(--gold);width:20px}#dots .past{background:var(--mint)}
+h1{font-size:clamp(30px,min(4vw,6.35vh),68px);line-height:1.24;letter-spacing:.015em;font-weight:800;margin-bottom:.27em;color:#fffdf2}
+#explain{color:#e1edff;max-width:98%;line-height:1.6;font-weight:500;text-wrap:pretty}#explain strong{color:var(--mint)}
+#actions,#extra{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(9px,1vw,20px)}#extra:not(:empty){margin-top:.8em}#actions{margin-top:1.28em}
+#actions button,#extra button,.glass{padding:0 clamp(15px,1.7vw,32px);min-height:clamp(48px,7vh,68px);border-radius:16px;background:#173969cf;border:1px solid #bad7ff70;box-shadow:inset 0 1px 1px #ffffff0d,0 4px 10px #03113030;letter-spacing:.02em}
+#actions .primary,#extra .primary,.primary{color:#332615;border-color:#ffe9ae;background:linear-gradient(#ffe79e,#ffc557);box-shadow:0 4px 0 #c1832c,0 5px 24px #ffc05530;font-weight:750}
+#actions .fresh{color:#9cffeb;border-color:#86faeb7d}#actions .bad{color:#ffd1aa}
+#extra .chip{min-width:48px;min-height:44px;padding:0 13px;font-size:.87em;border-radius:12px}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-width:2.35em;height:2.35em;border:1px solid #a8d0ff70;background:#183860d1;border-radius:13px;font-weight:bold;background-clip:padding-box}
+.tag.focus{color:var(--gold);border-color:var(--gold)}.tag.yes{color:var(--mint);border-color:#8afbe583;background:#094446de}
+#visual{position:absolute;right:4%;width:36%;height:86%;display:flex;justify-content:center;align-items:center;pointer-events:none}
+.posture{width:100%;height:100%;background:url("./hands.webp") 14% 47%/cover;border:4px solid #fff2d5;border-radius:24px;box-shadow:0 16px 40px #04142d77}
+#lower{height:clamp(236px,39vh,424px);flex:none;display:flex;flex-direction:column;padding:0 max(env(safe-area-inset-left),2.6%) max(17px,env(safe-area-inset-bottom));position:relative;background:linear-gradient(#162b50,#0d1b38 50%,#061129);border-top:1px solid #ffffff36}
+#bar{height:clamp(54px,7.5vh,76px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 3px}
+#hint{display:flex;align-items:center;gap:10px;font-size:clamp(15px,min(1.72vw,2.6vh),22px);font-weight:550;color:#e1ecff}
+#hint svg{color:var(--gold)}#hint.ok,#hint.ok svg{color:var(--mint)}#hint.oops{color:#ffdbab}
+#options{white-space:nowrap;display:flex;align-items:center;gap:4px}#options button{font-size:clamp(14px,1.36vw,18px);padding:0 11px;min-height:44px;color:#d2e5ff}#options .on{background:#ffffff13;color:var(--gold)}
+#board{position:relative;flex:1;min-height:0;touch-action:none}
+.keys{display:flex;overflow:hidden;border-radius:10px;border-top:5px solid #b0484b;box-shadow:0 -3px 0 #040a19,0 0 0 6px #050d21,0 9px 16px #0007;background:#111830}
+.key{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin:0;min-width:0;gap:3px;flex:1;height:100%;border-radius:0 0 8px 8px;background:linear-gradient(#c6d0df,#f4f5f5 10%,#fffefb 75%,#f4f2ed);border:1px solid #364766;border-width:0 1px;color:#53647c;padding:0 0 clamp(10px,2.2vh,22px);box-shadow:inset 0 -7px 0 #c3c7cc,inset 2px 0 #fff8,inset -2px 0 #1e355110;touch-action:none;font-size:clamp(16px,min(2.1vw,3vh),27px);transition:none;-webkit-user-drag:none}
+.key:active:not(:disabled){transform:none}.key.black{position:absolute;top:0;z-index:2;height:59%;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#070b1b,#222e46 8%,#17223a 57%,#0a0f22 94%,#030618);box-shadow:0 6px 6px #08152d50,inset 0 -8px 0 #040817,inset 0 -11px 3px #4c5368;border:1px solid #060914;color:white}
+.key.target{background:linear-gradient(#e0b656,#fff0c1 55%,#ffcf6c);box-shadow:inset 0 -7px #d5902e;color:#5e421b}
+.key.target.black{background:linear-gradient(#594020,#d09329);box-shadow:inset 0 -7px #412b17}
+.key.sounding,.key.pressed{transform:translateY(4px)!important;background:linear-gradient(#5fc3c7,#c3fff2 55%,#7ae2d7);color:#103f55;box-shadow:inset 0 -6px #399d9c}
+.key.black.sounding,.key.black.pressed{background:#16989d;box-shadow:inset 0 -6px #0e6265}
+.key .label{line-height:1.3}.hideNames .label{visibility:hidden}.key em{position:absolute;bottom:24%;font-size:.73em;background:#254478;color:#fff;border-radius:30px;line-height:1.76em;min-width:1.76em;text-align:center;font-weight:700;font-style:normal}.key em:empty{display:none}.key.hit{background:linear-gradient(#9cabc4,#f3dfc5 50%,#ffd89a);color:#69420f}.black.hit{background:#674125;color:white}
+#board.hands{display:flex;justify-content:center;align-items:center;gap:clamp(12px,6vw,105px);overflow:hidden}
+.hand{height:100%;position:relative;aspect-ratio:1.3;max-width:45%}.hand>svg{width:100%;height:100%}.hand.left svg{transform:scaleX(-1)}
+.finger{position:absolute;border:2px solid #fff4df;background:#253d65;border-radius:50%;font-size:clamp(16px,2.55vh,24px);min-width:38px;width:16%;max-width:65px;aspect-ratio:1;min-height:0;padding:0;transform:translate(-50%,-50%);box-shadow:0 2px 5px #803c262e}
+.finger.glow,.finger:active:not(:disabled){color:#231d14;background:var(--gold);box-shadow:0 0 20px #ffc44d;transform:translate(-50%,-50%) scale(1.07)}
+.handname{position:absolute;bottom:3%;left:51%;transform:translateX(-50%);color:#734423;font-weight:bold}
+#board.drum{border-radius:24px;display:flex;justify-content:center;align-items:center;gap:5%;background:radial-gradient(ellipse at 50% 110%,#246b87,#14355f);box-shadow:inset 0 0 0 2px #72c6e55e;overflow:hidden;cursor:pointer}
+#board.drum:before,#board.drum:after{content:'';position:absolute;border:2px solid #c6f7ff21;border-radius:50%;width:80%;aspect-ratio:1;pointer-events:none}#board.drum:after{width:89%}
+#board.drum.flash{background:#21677b}
+.beat{display:flex;align-items:center;justify-content:center;position:relative;text-align:center;width:min(15vw,15vh);aspect-ratio:1;border-radius:50%;border:2px solid #a0caef7d;font-size:clamp(28px,4.5vh,46px);font-weight:700;color:#f4f6ff;background:#174371}
+.beat.skip{background:transparent;border-style:dashed;color:#bbd1eb;font-size:clamp(19px,3vh,30px)}.beat.hot{box-shadow:0 0 0 7px #ffda814a;background:#ffda81;color:#092046;border-color:white}.beat.got{background:#81e8d4;color:#063b49}.beat.miss{border-color:#ffb893;color:#ffcfab}
+.beat small{font-size:15px;position:absolute;bottom:-28px;color:#e1f2ff;white-space:nowrap}
+#shade{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#030d24bc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#shade[hidden]{display:none}.panel{width:min(570px,92vw);max-height:90%;overflow:auto;border-radius:26px;background:linear-gradient(155deg,#1c3864,#0b1d3c);border:1px solid #8dbbff5e;padding:24px 27px;color:#e1ecff;box-shadow:0 15px 60px #020c20}
+.panel h2{display:flex;align-items:center;justify-content:space-between;color:#ffe19d;font-size:24px}.panel p{margin:11px 0}.panel small{display:block;color:#b7c7df}.days{display:flex;justify-content:space-around;text-align:center;padding:16px 0;background:#07193566;border-radius:15px;margin:15px 0}.days .today{color:var(--gold)}
+.panel .row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:12px 0}.panel .row button{background:#ffffff16;padding:0 12px}.panel a{color:#d8eaff}
+.starbit{pointer-events:none;position:absolute;z-index:4;animation:pop 1.35s ease-out forwards;color:var(--gold);text-shadow:0 0 8px #ffcc5c}
+@keyframes pop{0%{transform:scale(.35)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.44) rotate(72deg)}}
+@media(hover:hover){button:not(.key,.finger):hover:not(:disabled){filter:brightness(1.12);background-color:#35547b}.key:hover:not(.pressed){filter:brightness(.96)}}
+@media(max-width:1020px){nav button{padding:0 9px}.brand{gap:5px}#logBtn{padding:0 11px}#options button{padding:0 8px}}
+@media(max-width:930px){nav button{flex-direction:column;gap:2px;font-size:14px;padding:0 10px}.brand{font-size:18px}#copy{width:63%}#actions button{padding:0 13px}}
+@media(max-aspect-ratio:9/10){
+header{flex-wrap:wrap;height:auto;padding:calc(11px + env(safe-area-inset-top)) 4% 0}.brand{font-size:23px}nav{order:3;width:100%;height:65px;justify-content:space-between}nav button{flex-direction:row;font-size:clamp(14px,2.1vw,20px)}
+#room{min-height:760px}#scene{align-items:flex-start;padding-top:clamp(26px,4.4vh,60px)}
+#scene:before{background-position:center,76% bottom;background-size:100% 100%,auto 77%;background-repeat:no-repeat}
+#scene:after{background:linear-gradient(#091c42 0%,#091c42 23%,transparent 64%)}
+#copy{width:100%;font-size:clamp(16px,2.55vw,23px)}h1{font-size:clamp(28px,5.1vw,52px)}#explain{max-width:95%}#caption{margin-bottom:.45em}#actions{margin-top:1em}#actions button{min-height:52px;padding:0 19px}
+#lower{height:31vh;min-height:230px}#bar{height:65px}#hint{font-size:clamp(15px,2.2vw,19px)}
+#visual{right:5%;width:48%;height:40%;bottom:5%}.posture{border-width:2px}#board.hands{gap:3%}
+}
+@media(max-width:690px){nav button{flex-direction:column;gap:3px;padding:0 4px;font-size:13px}.brand{font-size:20px}.panel{font-size:14px;padding:15px}
+#bar{height:74px}#hint{font-size:14px;gap:5px}#hint svg{display:none}#options button{font-size:12px;padding:0 4px}#options .icon{display:none}
+#actions button,#extra .chip{font-size:15px;padding:0 12px;min-height:45px;border-radius:11px}#actions,#extra{gap:8px}#scene:before{background-size:100% 100%,auto 59%}
+#visual{height:33%;width:62%}.key{font-size:13px}.key em{font-size:11px}.hand{height:auto;width:47%}.finger{min-width:25px;font-size:12px;border-width:1px}.handname{font-size:12px}#board.hands{gap:5%}}
+@media(max-height:670px) and (min-aspect-ratio:1){#room{min-height:565px}#lower{height:222px}header{height:60px}#actions{margin-top:.8em}#caption{margin-bottom:.38em}#extra:not(:empty){margin-top:.54em}#copy{font-size:16px}#actions button{min-height:44px}.finger{min-width:33px}.key em{bottom:23%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.starbit{display:none}}
+#scene{--focus:76%;--cut:0px;overflow:hidden;background:#051939}
+#scene:before{z-index:-2;background:linear-gradient(90deg,#02112c52,#05193917 46%,transparent 68%)}
+#scene:after{z-index:-2;background:linear-gradient(transparent 75%,#020d2859)}
+#ill{position:absolute;inset:0;z-index:-3;pointer-events:none}
+#ill img{display:none;width:100%;height:100%;object-fit:cover;object-position:76% 44%;position:absolute;top:0;left:0;max-width:none}
+#ill img.show{display:block;animation:reveal .27s ease-out}
+@keyframes reveal{from{opacity:.38}to{opacity:1}}
+#sky i{filter:drop-shadow(0 0 3px #ffba43)}
+#sky .mote{color:#fff2ae;width:4px;height:4px;background:currentColor;border-radius:50%;animation:floatUp 6s ease-in-out infinite;opacity:0;box-shadow:0 0 3px #ffe2a6,0 0 12px #ffb536}
+@keyframes floatUp{0%,100%{opacity:0}45%{opacity:1}98%{transform:translate(14px,-54px)}}
+#copy{width:56%;text-shadow:0 2px 10px #00082688;position:relative;z-index:2;pointer-events:none}
+#copy button{pointer-events:auto}
+#caption{gap:.92em;letter-spacing:.075em;color:#ffdb92;font-size:.85em}
+#chapter{white-space:nowrap}
+#dots{align-items:center;gap:7px;min-height:18px}
+#dots i.now{width:1.33em;height:1.33em;background:none;display:flex;align-items:center;transform:rotate(12deg);filter:drop-shadow(0 1px 5px #ffc44777)}
+#dots i.now svg{width:100%;height:100%}
+#dots i{height:6px;width:6px;background:#d0e1ff67}
+#copy h1{color:#fff9e9;font-weight:800;letter-spacing:.025em}
+#actions button{border-radius:18px;font-size:.97em;box-shadow:inset 0 1px 0 #d3f5ff29,0 3px 8px #00143535}
+#actions button.primary{color:#35210c;background:linear-gradient(165deg,#fff0b3,#ffce6b 70%);border:1.5px solid #ffedba;box-shadow:inset 0 2px 0 #fff9,0 4px 0 #b97a31,0 5px 19px #ffbe492b}
+#actions button:disabled{opacity:.67}
+#explain{color:#e7f2ff}
+.pawSvg{width:1.22em;height:1.22em;flex-shrink:0}
+#room #pet{border:0;position:absolute;left:calc(var(--focus) - 15%);width:30%;height:87%;bottom:0;padding:0;touch-action:manipulation;background:none;cursor:pointer;z-index:1;transform:none;outline-offset:-7px;border-radius:50%}
+#room #pet:hover{background:none;filter:none}
+#pet[hidden]{display:none}
+#petMsg{display:flex;align-items:center;justify-content:center;position:absolute;bottom:5%;left:50%;transform:translateX(-50%);gap:7px;padding:.44em 1.1em;min-height:39px;border-radius:80px;background:#0a1d3adb;color:#fff6e1;border:1px solid #fff2b866;font-size:clamp(14px,1.32vw,20px);letter-spacing:.035em;line-height:1.5;box-shadow:0 4px 16px #02163142;transition:background .25s,color .25s}
+#petMsg .pawSvg{color:var(--gold);transform:rotate(-14deg)}
+#pet:hover #petMsg{background:#183b62}
+#pet:active #petMsg{transform:translateX(-50%) scale(.95)}
+#pet.talk #petMsg{color:#50331a;background:#fff2cd;border:2px solid #ffdc80;animation:hello .35s ease-out}
+#pet.talk .pawSvg{color:#bd602c}
+@keyframes hello{0%{transform:translateX(-50%) translateY(8px) scale(.9)}65%{transform:translateX(-50%) translateY(-2px) scale(1.04)}100%{transform:translateX(-50%)}}
+#artPulse{position:absolute;left:calc(var(--focus) - 4.4%);top:70%;height:14%;aspect-ratio:2.75;transform:translate(-50%,-50%);opacity:0;border:3px solid #ffeac0;box-shadow:0 0 22px #ffcd55,inset 0 0 19px #ffca578a;border-radius:50%;pointer-events:none}
+#artPulse.rap{animation:drumhit .4s ease-out}
+@keyframes drumhit{0%{opacity:1;transform:translate(-50%,-50%) scale(.33)}95%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+.petHeart{position:absolute;pointer-events:none;color:#ff967b;filter:drop-shadow(0 1px 2px #902e24ae);animation:hearts 1.35s ease-out forwards;z-index:2}
+.petHeart svg{width:100%;height:auto}
+@keyframes hearts{0%{opacity:0;transform:translateY(0) scale(.2)}25%{opacity:1;transform:translateY(-10px) scale(1.12)}100%{opacity:0;transform:translate(var(--dx),-84px) rotate(var(--tilt))}}
+.starbit{z-index:1}
+#room .keys{border-top:5px solid #a34040;box-shadow:0 -2px #e6bb82,0 0 0 6px #040d21,0 9px 19px #01051796}
+.key:not(.black,.pressed,.sounding,.hit,.target){background:linear-gradient(90deg,#dae1e966,#fff0 7% 91%,#afb5be44),linear-gradient(#acb9cc,#e5ebef 8%,#fdfcf8 45%,#fffefa 89%,#eee9de);box-shadow:inset 0 -7px 0 #bfbdb6,inset 0 -9px 0 #fffdf8,inset 2px 0 #fff7,inset -1px 0 #50536442}
+.key.black:not(.target,.pressed,.sounding){background:linear-gradient(92deg,#080f23,#2b3549 8%,#111c30 37%,#13223c 71%,#222d41 92%,#050b1c)}
+.key:not(.black) .label{font-weight:640;letter-spacing:.01em}
+#lower{background:linear-gradient(#152c4e 0%,#102442 26%,#08172e)}
+#board.drum{background:radial-gradient(ellipse at center bottom,#1d6d79,#133154 75%);border:1px solid #9edfd333}
+#board.drum.flash{background:#1e6e77}
+#board .beat{flex-direction:column;line-height:1.17;gap:2px}
+.beat .pawSvg{color:var(--gold);height:.74em;width:.74em}
+.beat.got .pawSvg,.beat.hot .pawSvg{color:#173351}
+#repeatTrail{display:flex;gap:.4em;align-items:center;min-height:42px}
+#repeatTrail span{display:grid;place-items:center;border:1px dashed #cbdffe7a;color:#acc4ea9c;background:#08224b71;border-radius:.7em;width:2.3em;height:2.3em;font-size:.88em}
+#repeatTrail .filled{font-weight:700;color:#ffe1a0;background:#ffdb8f1c;border:1px solid #ffde9277}
+#repeatTrail .playing{color:#091c35;border-color:#acf4da;background:var(--mint);transform:translateY(-3px)}
+#room .key.sounding .pawSvg{width:1.28em;height:1.28em;position:absolute;bottom:25%;color:#19415bbd}
+#room .key.black.sounding .pawSvg{bottom:18%;color:#fff6d7}
+#album[hidden]{display:none}
+#album{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#030e25ca;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px}
+#book{width:min(810px,92vw);max-height:94vh;overflow:auto;border-radius:24px;padding:18px 24px 22px;background:linear-gradient(142deg,#1c3863,#0e2041);border:1px solid #ffdda068;box-shadow:0 20px 50px #03052277}
+#book h2{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:clamp(18px,2vw,24px);color:#ffdf9c}
+#book h2 span{display:flex;align-items:center;gap:.65em}
+#postcard{margin:12px 0 15px;position:relative;border-radius:14px;overflow:hidden;border:4px solid #fff2d8;background:#041934;aspect-ratio:2.78}
+#postcard img{width:100%;height:100%;object-fit:cover;object-position:76% 45%}
+#postcard p{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:44%;line-height:1.55;color:white;font-size:clamp(14px,1.4vw,19px);text-shadow:0 1px 6px #02102e}
+#postcard p b{display:block;font-size:1.38em;margin-bottom:.4em}
+#shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,1.3vw,15px)}
+#shelf button{flex-direction:column;gap:4px;min-width:0;padding:4px 4px 7px;border:2px solid #d3e9ff37;background:#091a35;color:#fff2cd;border-radius:14px;font-size:clamp(12px,1.35vw,16px);overflow:hidden}
+#shelf button.mp{border-color:var(--gold);background:#405780}
+#shelf button img,#shelf button span{display:grid;place-items:center;width:100%;height:clamp(45px,10vh,97px);border-radius:9px;object-fit:cover;object-position:82% 43%;background:#203859;color:#8ba9c9}
+#shelf button span svg{width:1.65em;height:1.65em}
+#book small{color:#cee1ff;display:block;text-align:center;margin-top:12px}
+#scene.shape #ill{opacity:.24}
+#scene.shape #visual{z-index:1}
+@media(max-aspect-ratio:9/10){
+ #scene{--illHeight:min(62%,58vw);--focus:66%}
+ #ill{inset:auto 0 0;height:var(--illHeight);mask-image:linear-gradient(to bottom,transparent,#000 20%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20%)}
+ #ill img{object-position:87% 44%}
+ #scene:before{background:linear-gradient(#061938,#102948 70%,#0b1f3b);z-index:-4}
+ #scene:after{background:linear-gradient(transparent 83%,#07143759)}
+ #copy{width:100%}
+ #room #pet{width:48%;left:calc(var(--focus) - 24%);height:calc(var(--illHeight) * .8)}
+ #petMsg{bottom:6%;font-size:16px}
+ #artPulse{left:58%;top:auto;bottom:calc(var(--illHeight)*.2);height:calc(var(--illHeight)*.12)}
+ #visual{height:42%;width:58%;right:21%}
+}
+@media(min-aspect-ratio:18/10){
+ #ill img{object-position:76% 40%}
+}
+@media(max-width:690px){
+ #petMsg{font-size:13px;padding:.4em .85em}
+ #book{padding:10px 12px 12px}#postcard{aspect-ratio:1.85}
+ #postcard p{font-size:12px}
+ #chapter{font-size:13px}#visual{height:32%}
+}
+@media(max-height:670px) and (min-aspect-ratio:1){
+ #petMsg{min-height:35px;bottom:4%}#postcard{max-height:35vh}#repeatTrail{min-height:32px}
+}
+@media(prefers-reduced-motion:reduce){.petHeart{display:none}#ill img{transition:none}}
+#room{--head:clamp(58px,8vh,76px);--tabs:clamp(46px,6.6vh,62px);min-height:590px}
+#room header{height:var(--head);padding:0 2.6%;gap:clamp(7px,1.35vw,20px);flex:none;background:#071630;flex-wrap:nowrap}
+#room .brand{font-size:clamp(19px,1.85vw,29px);letter-spacing:.025em;gap:7px}
+#destinations,#language{display:flex;align-items:center;gap:4px}
+#language{margin-left:auto;background:#15284a;border:1px solid #7086af66;border-radius:24px;padding:3px}
+#language button{padding:0 13px;min-height:36px;font-size:clamp(14px,1.28vw,19px);color:#ccdaf4;border-radius:22px;line-height:1.1}
+#language button[aria-pressed=true]{background:#fae3a1;color:#223153;box-shadow:0 1px 5px #0004}
+#destinations{height:100%;margin-left:1.1%}#destinations button{height:100%;border-radius:0;color:#bccfea;font-size:clamp(15px,1.44vw,22px);padding:0 clamp(9px,1.4vw,20px)}
+#destinations button[aria-pressed=true]{color:#ffdb86;box-shadow:inset 0 -3px currentColor;background:linear-gradient(transparent,#f8bf5520)}
+#calendar,#room>nav{display:flex;order:0;align-items:stretch;justify-content:center;gap:clamp(4px,1.1vw,18px);height:var(--tabs);padding:0 2.3%;background:linear-gradient(90deg,#132b4b,#19325a 50%,#132b4b);border-bottom:1px solid #cedcff24;flex:none}
+#calendar button,#room>nav button{flex:auto;max-width:204px;min-height:38px;padding:0 6px;font-size:clamp(14px,1.32vw,20px);position:relative;color:#cedef6;border-radius:0;gap:7px;flex-direction:row}
+#calendar button[aria-pressed=true],#room>nav button.sel{background:#8dbfff12;color:#90f3dd}
+#calendar button[aria-pressed=true]:after,#room>nav button.sel:after{content:'';position:absolute;height:3px;left:12%;right:12%;bottom:0;border-radius:2px;background:currentColor;box-shadow:0 0 8px #68d7e368}
+#calendar .icon{color:#86edd7}
+#room.school #nav,#room.school #scene,#room.school #logBtn,#room:not(.school) #calendar,#room:not(.school) #tutor,#room.school #logBtn{display:none}
+#tutor{position:relative;isolation:isolate;display:flex;align-items:center;flex:1;min-height:0;padding:9px var(--edge);background:#071838;overflow:hidden}
+#coachPic{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#03143472 0%,#04143355 43%,transparent 62%),url("./teacher.webp") 76% 40%/cover}
+#coachPic{background-position:76% 40%;background-size:cover}
+#coachPic:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#07183865 54%,transparent 64%)}
+#desk{width:58%;max-width:1000px}
+#courseMark{font-weight:660;color:var(--gold);font-size:clamp(14px,1.34vw,21px);display:flex;align-items:center;gap:1em;letter-spacing:.035em;margin-bottom:.4em}
+#ticker{display:inline-flex;gap:5px;align-items:center}
+#ticker i{width:clamp(18px,2vw,31px);height:5px;border-radius:6px;background:#ffda8138}
+#ticker i.lit{background:var(--gold)}
+#subject{font-size:clamp(28px,min(3.6vw,5.4vh),56px);margin-bottom:.36em}
+#captions{font-size:clamp(17px,min(1.93vw,2.65vh),28px);line-height:1.58;font-weight:500;text-shadow:0 1px 8px #061536}
+#captions p{transition:color .25s}
+#captions p.en{font-family:system-ui,"Segoe UI",sans-serif;letter-spacing:.005em;line-height:1.43}
+#captions p.speaking{color:#ffe4a3}
+#teacherActs{display:flex;align-items:center;gap:clamp(9px,1.25vw,21px);margin-top:clamp(15px,2.6vh,34px)}
+#teacherActs button{font-size:clamp(16px,1.55vw,23px);padding:0 1.15em;min-height:clamp(46px,6.9vh,70px);line-height:1.18}
+#teacherActs [hidden],#voiceLamp[hidden]{display:none}
+#voiceLamp{position:absolute;bottom:5%;left:76%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #ffecb975;border-radius:30px;padding:8px 20px;background:#0b1a30d9;color:#ffde8f;font-size:15px;z-index:2}
+#voiceLamp i{width:3px;background:var(--gold);height:18px;animation:wave .6s ease-in-out infinite alternate;border-radius:2px}
+#voiceLamp i:nth-child(2n){animation-delay:-.35s}#voiceLamp i:nth-child(3n){animation-delay:-.12s}
+#voiceLamp span{margin-left:4px}
+@keyframes wave{from{transform:scaleY(.25)}to{transform:scaleY(1.12)}}
+#teacherArt.showHand{position:absolute;right:4%;width:36%;height:82%;background-position:20% center}
+#room #lower{height:clamp(208px,34.5vh,400px);padding-bottom:max(13px,env(safe-area-inset-bottom))}
+#room #bar{height:clamp(49px,7.1vh,75px)}
+#room #classAction{background:#ffdc8b;color:#342a18;font-size:clamp(15px,1.53vw,22px);min-width:103px;min-height:40px}
+#room .key em{bottom:22%}
+#room .key{padding-bottom:clamp(10px,1.8vh,20px)}
+#room #hint{font-size:clamp(14px,1.55vw,20px);line-height:1.25}
+#tutor #teacherArt:not(.showHand){display:none}
+#room #tutor:has(.showHand) #coachPic{opacity:.23}
+x-words{vertical-align:baseline}
+x-en{display:block;font-size:.83em;line-height:1.24;font-weight:500;color:inherit;opacity:.93;letter-spacing:.006em;margin-top:2px}
+x-words:has(x-en){display:inline-block;line-height:1.16}
+[data-lang=bi] #courseMark{font-size:clamp(13px,1.2vw,19px)}
+[data-lang=bi] #subject{font-size:clamp(23px,min(3.1vw,4.25vh),42px)}
+[data-lang=bi] #subject x-en,[data-lang=bi] #title x-en{display:inline;margin-left:.55em;font-size:.63em;color:#ffde96}
+[data-lang=bi] #captions{font-size:clamp(15px,min(1.54vw,2.36vh),22px);line-height:1.38}
+[data-lang=bi] #captions .en{font-size:.97em;line-height:1.3;margin-top:.42em}
+[data-lang=bi] #captions p:not(.speaking).en{color:#b6d7fe}
+[data-lang=bi] #teacherActs{margin-top:1.9vh}
+[data-lang=bi] #teacherActs button,[data-lang=bi] #actions button{font-size:clamp(14px,1.35vw,20px);min-height:clamp(48px,7vh,70px);padding:4px 1.02em}
+[data-lang=bi] #room .brand x-en{font-size:.6em}
+[data-lang=bi] #room .brand{font-size:clamp(16px,1.7vw,24px)}
+[data-lang=bi] #room #copy{font-size:clamp(15px,min(1.55vw,2.45vh),22px)}
+[data-lang=bi] #title{font-size:clamp(25px,min(3.1vw,4.6vh),48px)}
+[data-lang=bi] #explain x-words{line-height:1.32}
+[data-lang=bi] #explain x-en{font-size:.94em;color:#c1daff;margin-top:.35em}
+[data-lang=bi] #caption{margin-bottom:.5em}
+[data-lang=bi] #caption x-en{display:inline;margin-left:.78em}
+[data-lang=bi] #actions{margin-top:1em}
+[data-lang=bi] #room #bar{height:clamp(60px,8vh,84px)}
+[data-lang=bi] #room #hint{font-size:clamp(14px,1.45vw,18px)}
+[data-lang=bi] #options button{font-size:14px;line-height:1.15}
+[data-lang=bi] .handname{bottom:0;line-height:1.05;font-size:14px;text-align:center}
+[data-lang=bi] #board .beat small{bottom:-33px;font-size:13px}
+[data-lang=bi] .panel p x-words{display:inline;line-height:1.38}
+[data-lang=bi] .panel x-en{font-size:.9em;color:#bedbff}
+[data-lang=bi] #book h2{font-size:20px}
+[data-lang=bi] #postcard p{font-size:clamp(12px,1.4vw,17px)}
+[data-lang=bi] #postcard b{margin:0 0 .3em}
+[data-lang=bi] #postcard b x-en{display:inline;margin-left:.5em}
+[data-lang=en] #copy{font-size:clamp(16px,min(1.7vw,2.6vh),24px)}
+[data-lang=en] #title{font-size:clamp(28px,min(3.55vw,5.1vh),54px)}
+[data-lang=en] #explain{line-height:1.4}
+[data-lang=en] #actions button{padding:0 1em}
+[data-lang=en] #shelf button{font-size:clamp(12px,1.15vw,16px)}
+@media(max-width:1070px){
+ #room header{gap:8px;padding-inline:1.8%}
+ #room #language button{padding:0 10px;font-size:14px}
+ #room #destinations{margin-left:0}#room #destinations button{padding:0 9px}
+ #room #toolsPiano{gap:5px}
+ #room #toolsPiano button{padding:0 9px}
+ #room .brand{font-size:18px}
+ [data-lang=bi] #caption{font-size:12px}
+ [data-lang=bi] #room .brand{font-size:16px}
+ #teacherActs button{padding-inline:.74em}
+}
+@media(min-aspect-ratio:9/10) and (max-height:710px){
+ #room{--head:54px;--tabs:44px}
+ #desk{width:59%}#courseMark{margin-bottom:.2em;font-size:13px}
+ #room #subject{margin-bottom:.26em}
+ #captions{font-size:16px;line-height:1.32}
+ [data-lang=bi] #captions{font-size:14px;line-height:1.27}
+ [data-lang=bi] #subject{font-size:22px}
+ [data-lang=bi] #captions .en{margin-top:.3em}
+ #teacherActs,[data-lang=bi] #teacherActs{margin-top:11px}
+ #room #teacherActs button{font-size:14px;min-height:43px}
+ [data-lang=bi] #copy #actions{margin-top:9px}
+ [data-lang=bi] #room #board .beat{width:11vh}
+}
+@media(max-aspect-ratio:9/10){
+ #room{--tabs:53px;--head:64px;min-height:820px}
+ #tutor{align-items:flex-start;padding-top:clamp(15px,2.4vh,36px)}
+ #desk{width:100%}#coachPic{inset:auto 0 0;height:min(56%,54vw);background-position:90% 44%;mask-image:linear-gradient(transparent,#000 24%);-webkit-mask-image:linear-gradient(transparent,#000 24%)}
+ #room #lower{height:29vh;min-height:227px}
+ #room #bar{height:65px}
+ #room #subject{font-size:clamp(26px,4.15vw,42px)}
+ #room #captions{font-size:clamp(15px,2.33vw,22px)}
+ [data-lang=bi] #room #captions{font-size:clamp(15px,2.11vw,22px)}
+ #teacherActs{margin-top:1.6vh}#teacherActs button{font-size:16px}
+ #voiceLamp{left:66%}#teacherArt.showHand{height:39%;width:55%;right:22.5%;bottom:3%}
+ #room #scene{padding-top:2.8vh}
+ [data-lang=bi] #room #scene{padding-top:1.9vh}
+ [data-lang=bi] #room #copy{font-size:16px}
+ #room #options button{padding:0 7px}
+}
+@media(max-width:920px){
+ #room .brand svg{display:none}
+ #room #language button{padding:0 8px;font-size:13px}
+ #room #destinations button{font-size:14px;padding:0 6px}
+ #room #toolsPiano .icon,#room #scanPad>svg{display:none}
+ #room #toolsPiano button{font-size:13px;padding:0 8px}
+ #room>nav button{font-size:14px;gap:4px}
+ #room #calendar button{font-size:14px;gap:1px}
+}
+@media(max-width:735px){
+ #room{--head:100px;--tabs:45px}
+ #room header{flex-wrap:wrap;gap:0 5px;justify-content:space-between;padding:0 2.6%}
+ #room #destinations{height:44px;order:4;justify-content:center}
+ #room #language{margin-left:0}
+ #room #toolsPiano{order:5;margin-left:auto}
+ #room>nav button .icon,#calendar .icon{display:none}
+ #room #calendar button,#room>nav button{padding:0;font-size:12px}
+ #room>nav,#room #calendar{gap:2px}
+ #room #teacherActs button{font-size:14px;padding:0 10px}
+ #teacherActs button svg{display:none}
+ #room #captions{font-size:15px}#room #courseMark{font-size:12px}
+ #room #tutor{min-height:440px}#teacherArt.showHand{height:25%}
+ #coachPic{height:min(40%,50vw)}
+ #room{height:auto;min-height:100vh}#room #scene{min-height:420px}
+ [data-lang=bi] #room #bar{min-height:90px}
+}
+@media(prefers-reduced-motion:reduce){#voiceLamp i{animation:none}}
+#welcome{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at top,#243e68,#07152c 75%);color:#eef3ff;gap:15px;padding:22px}
+#welcome img{border-radius:25%;box-shadow:0 10px 50px #030a1b77}
+#welcome strong{font-weight:700;font-size:26px;color:#ffe09a}
+#welcome span{font-size:16px;line-height:1.6;color:#d5e6ff}
+#welcome button{background:#ffe09a;color:#182747;border-radius:24px;padding:12px 26px}
+#welcome [hidden]{display:none}
+</style><link rel="stylesheet" href="./offline.css">
+<div id="welcome" role="status"><img src="./icon-180.png" alt="" width="100" height="100"><strong>星光琴房</strong><span>小满正在准备琴音和七天课程…<br>Loading your piano lessons…</span><button hidden onclick="location.reload()">重新打开 · Retry</button></div>
+<script>setTimeout(()=>{const box=document.getElementById("welcome");if(box)box.querySelector("button").hidden=false},15000)</script>
+<main id="room">
+<header><div class="brand"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 6 Q26 15 36 16 Q26 18 24 27 Q22 18 12 16 Q22 15 24 6M41 3l1.8 5L48 10l-5.2 1.8L41 17l-2-5.2-5-1.8 5-2Z"/><path d="M10 24v9c-9 0-12 11-4 11 5 0 8-3 8-8v-7l21-4v6c-11-1-12 11-5 11 5 0 9-3 9-9V18l-10 2-4 8-5-6Z"/></svg>星光琴房</div><div id="destinations"><button id="teacherBtn">小满老师</button><button id="practiceBtn">自己练</button></div>
+<div id="language"><button data-lang="zh">中文</button><button data-lang="bi">双语</button><button data-lang="en">English</button></div>
+<button id="logBtn" aria-label="练习记录与帮助"></button></header><nav id="nav"></nav><div id="calendar" data-own></div>
+<section id="tutor" data-own>
+<div id="coachPic"></div><div id="desk">
+<div id="courseMark"><span id="when"></span><span id="ticker"></span></div>
+<h1 id="subject"></h1>
+<div id="captions" aria-live="polite"></div>
+<div id="teacherActs"><button class="primary" id="speak"></button><button id="before" class="glass"></button><button id="after" class="glass"></button></div>
+</div>
+<div id="teacherArt"></div><div id="voiceLamp" hidden><i></i><i></i><i></i><i></i><i></i><span></span></div></section>
+
+<section id="scene"><div id="ill"><img alt="小满在月光湖的船上听星星" src="./lake.webp"><img alt="小满在森林里敲鼓" src="./forest.webp"><img alt="小满在花谷抬爪问好" src="./valley.webp"><img alt="小满趴在琴键边听你弹" src="./piano.webp"><img alt="小满跃过极光下的云海" src="./cloud.webp"></div><i id="artPulse" aria-hidden="true"></i><button id="pet" aria-label="摸摸小狗小满"><span id="petMsg" role="status"></span></button><div id="sky" aria-hidden="true"></div><div id="copy">
+<div id="caption"><span id="chapter"></span><span id="dots"></span></div>
+<h1 id="title"></h1><p id="explain"></p>
+<div id="extra"></div><div id="actions"></div></div><div id="visual"></div></section>
+<section id="lower"><div id="bar"><div id="hint" role="status" aria-live="polite"></div><div id="options"></div></div><div id="board"></div></section>
+<div id="shade" hidden><section class="panel" id="sheet" role="dialog" aria-modal="true" aria-label="练习手册"></section></div>
+<div id="album" hidden><section id="book" role="dialog" aria-modal="true" aria-labelledby="bookCount">
+<h2><span id="bookCount"></span><button id="closeBook" aria-label="收起相册"></button></h2>
+<div id="postcard"></div><div id="shelf"></div><small>点照片翻看回忆，点小爪印去练习。</small>
+</section></div></main>
+<script src="./lesson-assets.js" fetchpriority="high" onerror="document.querySelector('#welcome span').textContent='课程还没下载好，请检查网络。 · Check your connection.';document.querySelector('#welcome button').hidden=false"></script>
+<script>'use strict';
+const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q));
+const paths={
+ear:'M6 9a7 7 0 1 1 12 5l-2 2c-1.5 1.5-.8 5-5 5a4 4 0 0 1-4-4 M10 9a3 3 0 1 1 5 2c-2 2-1 4-4 4',
+pulse:'M1 12h5L9 4l5 16 3-8h6',
+hand:'M6.5 12V5.5a1.65 1.65 0 0 1 3.3 0V11 3.7a1.65 1.65 0 0 1 3.3 0V11 5a1.65 1.65 0 0 1 3.3 0v7-4a1.65 1.65 0 0 1 3.3 0v6a7.75 7.75 0 0 1-14 4.5l-3.2-5a1.75 1.75 0 0 1 2.7-2.1L7 13',
+piano:'M2 5h20v14H2z M7 5v7H6V5m1 7v7m5-14v7h-1V5m1 7v7m5-14v7h-1V5m1 7v7',
+echo:'M9 17V6l12-3v12m-12 2a3.5 2.7 0 1 1-7 0 3.5 2.7 0 1 1 7 0m12-2a3.5 2.7 0 1 1-7 0 3.5 2.7 0 1 1 7 0',
+free:'M10 2q1 8 9 10-8 2-9 10-1-8-9-10 8-2 9-10M19 2v5m-2.5-2.5h5m-2 12v4m-2-2h4',
+star:'m12 2 3 6.4 7 1-5 4.9 1.1 7L12 18l-6.1 3.3L7 14.3l-5-4.9 7-1Z',
+play:'M6 4v16l13-8Z',stop:'M5 5h14v14H5z',up:'M12 20V4m-7 7 7-7 7 7',down:'M12 4v16m-7-7 7 7 7-7',next:'M4 12h16m-7-7 7 7-7 7',check:'m4 12 6 6L21 6',redo:'M3 4v6h6m-6 0a9 9 0 1 1 1 7',close:'M5 5l14 14M19 5 5 19',rec:'M12 5a7 7 0 1 1-.01 0',
+sound:'M11 4v16l-6-5H2V9h3zM15 8q4 4 0 8m3-11q7 7 0 14',
+eye:'M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+bulb:'M9 18c0-4-4-5-4-9a7 7 0 0 1 14 0c0 4-4 5-4 9zM10 21h4'
+};
+const icon=n=>n?'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="'+(['play','stop','rec'].includes(n)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[n]+'"/></svg>':'';
+const modes=['听高低','拍节奏','练手型','认琴键','小回声','自由弹'],symbols=['ear','pulse','hand','piano','echo','free'],totals=[4,3,8,5,4,0];
+const pick=list=>list[Math.floor(Math.random()*list.length)], keyName=m=>['Do','♯Do','Re','♯Re','Mi','Fa','♯Fa','Sol','♯Sol','La','♯La','Si'][m%12];
+let mode=0,step=0,state={},serial=0,busy=false,showNames=true,scaleStart=53,stopJobs=[],held=new Map(),ctx,master,buffers={},voices=new Set(),volume=.72,day,weak=0,storeOK=true;
+const board=$('board'), dayKey=(date=new Date())=>[date.getFullYear(),date.getMonth()+1,date.getDate()].join('-');
+let saved={};
+try{saved=JSON.parse(localStorage.getItem('starlake-v1'))||{}}catch(e){storeOK=false}
+function refreshDay(){
+ let k=dayKey();
+ day=saved[k]||(saved[k]={done:[],tries:0,first:0,level:1+Math.min(2,Math.floor(Object.values(saved).filter(d=>d.done.length===5).length/2))});
+}
+function save(){
+ try{localStorage.setItem('starlake-v1',JSON.stringify(saved))}catch(e){storeOK=false}
+}
+function nav(){
+ refreshDay();
+ $('nav').innerHTML=modes.map((name,i)=>'<button data-mode="'+i+'" aria-pressed="'+(mode===i)+'" class="'+(i===mode?'sel ':'')+(day.done.includes(i)?'done':'')+'">'+icon(symbols[i])+name+'<i></i></button>').join('');
+ $('logBtn').innerHTML=icon('star')+day.done.length+' / 5';
+}
+function btn(where,text,ic,fn,cls='',id=''){
+ const el=document.createElement('button');el.className=cls;el.innerHTML=icon(ic)+text;
+ if(id)el.id=id;el.onclick=fn;$(where).append(el);return el
+}
+const act=(...args)=>btn('actions',...args), opt=(...args)=>btn('options',...args), more=(...args)=>btn('extra',...args);
+function say(t,type=''){
+ $('hint').className=type;$('hint').innerHTML=icon(type==='ok'?'check':'bulb')+'<span>'+t+'</span>'
+}
+function heading(title,explain){
+ $('title').innerHTML=title;$('explain').innerHTML=explain;
+ for(let id of ['extra','actions','options','visual'])$(id).replaceChildren()
+}
+function later(ms,fn){
+ let cycle=serial;let tid=setTimeout(()=>{if(cycle===serial)fn()},Math.max(0,ms));stopJobs.push(tid)
+}
+function spark(){
+ for(let i=0;i<14;i++){
+  let el=document.createElement('span');el.className='starbit';el.textContent='✦';
+  el.style.cssText='top:39%;left:70%;font-size:'+(9+Math.random()*20)+'px;--dx:'+(Math.random()-.5)*340+'px;--dy:'+(Math.random()-.74)*230+'px';
+  $('scene').append(el);setTimeout(()=>el.remove(),1400)
+ }
+}
+// Each root is a single CC0 instrument sample. Compensate for the measured tuning of the real strings.
+const tuning={48:130.25,51:154.5,54:183.75,57:219.25,60:261,63:310.25,66:370,69:440,72:520.75,75:623.5};
+function unlock(){
+ try{
+  if(!ctx){
+   ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+   master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination)
+  }
+  if(ctx.state!=='running')ctx.resume().catch(()=>say('再点一下喇叭试音。','oops'));
+  return true
+ }catch(e){say('这里暂时不能发声，请用支持网页音频的浏览器打开。','oops');return false}
+}
+// Some touch browsers allow audio only at the end of the first gesture.
+function resumeOnTap(){
+ if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
+}
+document.addEventListener('touchend',resumeOnTap,{passive:true});
+document.addEventListener('pointerup',resumeOnTap,{passive:true});
+function sample(root){
+ if(buffers[root])return buffers[root];
+ const str=atob(PCM[root]),n=str.length/2,b=ctx.createBuffer(1,n,32000),arr=b.getChannelData(0);
+ for(let i=0;i<n;i++)arr[i]=((str.charCodeAt(i*2)|(str.charCodeAt(i*2+1)<<8))<<16>>16)/32768;
+ return buffers[root]=b
+}
+function voice(src,t,gain){
+ const g=ctx.createGain();src.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.002);
+ const v={src,g,t,release(when=ctx.currentTime,tail=.12){
+  if(v.done)return;v.done=true;
+  when=Math.max(when,t+.07);g.gain.setTargetAtTime(.00001,when,tail/4);src.stop(when+tail*2)
+ }};
+ voices.add(v);src.onended=()=>{voices.delete(v);src.disconnect();g.disconnect()};src.start(t);return v
+}
+function tone(n,t,d,amp=.68){
+ if(!unlock())return;
+ const src=ctx.createBufferSource(),root=Math.max(48,Math.min(75,Math.round(n/3)*3));
+ src.buffer=sample(root);src.playbackRate.value=440*2**((n-69)/12)/tuning[root];
+ const v=voice(src,t??ctx.currentTime,amp);if(d)v.release(v.t+d);return v
+}
+function clickBeat(t,accent=false,soft=false){
+ const s=ctx.createOscillator();s.type='sine';s.frequency.value=soft?860:accent?550:410;
+ const v=voice(s,t,soft?.082:.38);v.g.gain.exponentialRampToValueAtTime(.0001,t+(soft?.062:.14));s.stop(t+.15);
+}
+function cancel(){
+ all('.starbit').forEach(el=>el.remove());
+ serial++;stopJobs.forEach(clearTimeout);stopJobs=[];busy=false;
+ for(let v of voices){try{v.src.stop()}catch(e){}}
+ held.clear();all('.pressed,.sounding').forEach(el=>el.classList.remove('pressed','sounding'));all('.key .pawSvg').forEach(el=>el.remove())
+}
+function light(n,ms){
+ const k=$('k'+n);if(!k)return;k.classList.add('sounding');later(ms,()=>k.classList.remove('sounding'))
+}
+function playNotes(notes,dt,visualize,finish,durations){
+ if(busy||!unlock())return;
+ busy=true;const start=ctx.currentTime+.05;
+ notes.forEach((n,i)=>{
+  const t=start+i*dt;tone(n,t,durations?.[i]||dt*.7);
+  if(visualize)later((t-ctx.currentTime)*1000,()=>visualize(n,i))
+ });
+ later((start+notes.length*dt-ctx.currentTime)*1000,()=>{busy=false;finish?.()})
+}
+function resetBoard(cls){
+ board.className=cls;board.replaceChildren();board.onpointerdown=board.onpointermove=board.onpointerup=board.onpointercancel=null;board.removeAttribute('role');board.removeAttribute('aria-label');board.removeAttribute('tabindex')
+}
+const isBlack=n=>[1,3,6,8,10].includes(n%12);
+function keyboard(start=53,count=11){
+ resetBoard('keys');scaleStart=start;let wi=0;
+ for(let n=start;wi<count;n++){
+  const k=document.createElement('button'),black=isBlack(n);
+  k.id='k'+n;k.dataset.n=n;k.className='key'+(black?' black':'');k.setAttribute('aria-label',keyName(n)+(Math.floor(n/12)-1));
+  k.innerHTML='<em></em>'+(black?'':'<span class="label">'+keyName(n)+'</span>');
+  if(black){
+   k.style.left=(wi-.295)*100/count+'%';k.style.width=59/count+'%'
+  }else wi++;
+  k.onclick=e=>{if(!e.detail&&!busy){press(n,'access');release('access')}};
+  board.append(k)
+ }
+ board.classList.toggle('hideNames',!showNames);
+ board.onpointerdown=e=>{
+  const k=e.target.closest('.key');if(!k||e.button>0||busy)return;
+  e.preventDefault();board.setPointerCapture(e.pointerId);press(+k.dataset.n,e.pointerId)
+ };
+ board.onpointermove=e=>{
+  const item=held.get(e.pointerId);if(!item||busy)return;
+  const k=document.elementFromPoint(e.clientX,e.clientY)?.closest('.key');
+  if(!k||+k.dataset.n===item.n)return;
+  release(e.pointerId);press(+k.dataset.n,e.pointerId)
+ };
+ board.onpointerup=board.onpointercancel=e=>release(e.pointerId)
+}
+function release(id){
+ const item=held.get(id);if(!item)return;
+ held.delete(id);item.v?.release();if(item.event)item.event.d=Math.max(.09,ctx.currentTime-item.start);
+ if(!Array.from(held.values()).some(h=>h.n===item.n))$('k'+item.n)?.classList.remove('pressed')
+}
+function press(n,id){
+ if(busy||!$('k'+n)||!unlock())return;
+ release(id);const item={n,v:tone(n),start:ctx.currentTime};held.set(id,item);
+ $('k'+n).classList.add('pressed');
+ if(!state.won&&step<totals[mode]&&state.onKey)state.onKey(n);
+ if(mode===5){recordKey(item);pup.capture(item)}
+}
+function mark(n,s='',cls='target'){
+ const k=$('k'+n);if(!k)return;
+ if(cls)k.classList.add(cls);k.firstChild.textContent=s
+}
+function unmark(){all('.key').forEach(k=>{k.classList.remove('target','hit');k.firstChild.textContent=''})}
+function keyTools(){
+ opt('音名','eye',e=>{showNames=!showNames;board.classList.toggle('hideNames',!showNames);e.currentTarget.classList.toggle('on',showNames)},showNames?'on':'');
+ if(mode===0&&step<totals[0]){
+  opt('高低示范','sound',()=>{
+   if(busy)return;
+   playNotes([55,67],1,(n,i)=>{light(n,780);say(i?'右边的声音高一些，像小鸟。':'左边的声音低一些，像大熊。')},()=>say('越往右，音越高。点「听两个音」再挑战。'))
+  },'','testSound')
+ }else opt('试音','sound',()=>{if(!busy)tone(60,null,.7)},'','testSound')
+}
+function won(message,scored=true){
+ if(state.won)return;state.won=true;
+ refreshDay();if(scored){day.tries++;if(!state.errors&&!state.usedHelp)day.first++}
+ if(step+1===totals[mode]&&!day.done.includes(mode))day.done.push(mode);
+ save();nav();spark();pup.success();say(message,'ok');
+ $('actions').replaceChildren();act(step+1===totals[mode]?'收下星星':'下一步','next',()=>{step++;render()},'primary','next');
+ if(state.demo)act('再听一次','sound',state.demo)
+}
+function miss(message){state.errors=(state.errors||0)+1;say(message,'oops')}
+function start(i){if(i!==mode||step!==0){mode=i;step=0}render()}
+function render(){
+ if(typeof tutor!=='undefined'&&tutor.active)return tutor.reset();
+ cancel();refreshDay();state={};nav();
+ $('chapter').textContent=mode===5?'创作时间':('第 '+(mode+1)+' 站　·　'+['音高听辨','节奏模仿','手型与指法','键盘地图','听音模仿'][mode]);
+ $('dots').innerHTML=Array.from({length:totals[mode]},(_,i)=>'<i class="'+(i<step?'past':i===step?'now':'')+'"></i>').join('');
+ pup.display();
+ if(mode!==5&&step===totals[mode])return celebrate();
+ [ear,rhythm,hands,findKey,echo,free][mode]()
+}
+function celebrate(){
+ const full=day.done.length===5;let next=[1,2,3,4,5].map(j=>(mode+j)%5).find(j=>!day.done.includes(j));
+ heading(full?'五颗星，点亮啦！':modes[mode]+'，完成！',full?'今天练到这里就好。想把刚才学到的声音弹给家人听吗？':['你用耳朵分出了两个音的方向。','你会在该停的时候，给音乐留一点空白了。','两只手都从拇指数起。弹的时候，记得让肩膀休息。','不用贴纸也能从黑键找到 Do 了。','你把听到的声音，变成了自己的弹奏。'][mode]);
+ act(full?'自由弹一会儿':'去'+modes[next],'next',()=>start(full?5:next),'primary');act('再练一轮','redo',()=>start(mode));
+ keyboard();keyTools();say('明信片已收好，以后点右上角的星星也能找到相册。','ok');spark();pup.reward()
+}
+
+let pitchPlan=[],bpm=76;
+function ear(){
+ if(!step){
+  const first=pick([-1,1]);pitchPlan=[first,-first,...pick([[1,-1],[-1,1]])];if(day.level>1)pitchPlan.splice(pick([1,2,3]),1,0)
+ }
+ const pool=[53,55,57,59,60,62,64,65,67,69,71],gap=pitchPlan[step]*Math.max(1,[5,4,3,2][step]-day.level+1);
+ const a=Math.floor(Math.random()*(pool.length-Math.abs(gap)))+Math.max(0,-gap);
+ state.notes=[pool[a],pool[a+gap]];
+ heading('第二个音去哪儿了？','和小满一起听。第二个音比第一个'+(day.level>1?'高、低，还是一样？':'高，还是低？'));
+ keyboard();keyTools();say('初次玩，先点「高低示范」，再听两个音。');
+ const listen=act('听两个音','play',()=>hear(false),'primary','listen');
+ const answers=(day.level>1?[-1,0,1]:[-1,1]).map(v=>{
+  const b=act(v===0?'一样':v>0?'更高':'更低',v===0?'':v>0?'up':'down',()=>answer(v,b),'','dir'+v);b.disabled=true;return b
+ });
+ function hear(show){
+  if(busy)return;
+  if(!state.won){say('耳朵准备好，先听第一个音。');unmark();answers.forEach(b=>b.disabled=true);listen.disabled=true}
+  playNotes(state.notes,.8,(n,i)=>{
+   if(show){light(n,530);mark(n,gap?i+1:'1·2','target')}
+   else if(i)say('这是第二个音。')
+  },()=>{
+   if(state.won)return;
+   if(step===0&&!state.errors)say('第二个音是在往上走，还是往下走？');
+   else say('想好了吗？也可以再听一遍。');
+   listen.disabled=false;listen.innerHTML=icon('redo')+'再听听';answers.forEach(b=>b.disabled=false);$('testSound').disabled=true;
+  })
+ }
+ function answer(v,b){
+  if(busy||state.won)return;
+  if(v!==Math.sign(gap)){
+   miss('先哼出第一个音，再接着哼第二个。');b.classList.add('bad');
+   if(state.errors>=2){reveal();say('看琴键上的数字。向右音变高，向左音变低，原地就一样。')}
+   return
+  }
+  reveal();state.demo=()=>hear(true);won(gap===0?'同一个琴键响了两次，音高一样。':gap>0?'听对了！第 2 个音在右边，音更高。':'听对了！第 2 个音在左边，音更低。');
+  $('title').textContent=gap>0?'听，声音升高了！':gap<0?'听，声音降低了！':'两个音一样高！';
+  $('explain').textContent=gap?'再听一次，看琴键上的 1 和 2 对应哪两个声音。':'再听一次，看看两次亮起的是不是同一个琴键。'
+ }
+ function reveal(){state.notes.forEach((n,i)=>mark(n,gap?i+1:'1·2'))}
+}
+function rhythm(){
+ let pattern=[[1,1,1,1],[1,0,1,1],[1,1,0,1]][step];
+ if(day.level>1&&step>0)pattern=pick(step===1?[[1,1,1,0],[1,0,1,1]]:[[1,0,0,1],[1,0,1,0]]);
+ state.pattern=pattern;
+ heading(['像钟摆一样稳','空一拍，再接上','听见安静的一拍'][step],'先听示范，再跟着光圈拍。'+(pattern.includes(0)?'看到「空」就停一拍。':'每拍轻点下面的蓝色区域一次。'));
+ resetBoard('drum');board.tabIndex=0;board.setAttribute('role','button');board.setAttribute('aria-label','节拍板，跟拍时点这里');
+ board.innerHTML=pattern.map((on,i)=>'<div class="beat '+(on?'':'skip')+'">'+(on?i+1:'空')+'<small></small></div>').join('');
+ const circles=all('.beat'),demo=act('听示范','sound',()=>go(false),'primary','demo'),run=act('跟我拍','hand',()=>go(true),'','run');
+ circles.forEach((c,i)=>{if(pattern[i])c.insertAdjacentHTML('afterbegin',pup.paw)});
+ let speed=opt('慢速 · '+bpm,'pulse',()=>{if(!busy){bpm=bpm===76?92:bpm===92?60:76;speed.innerHTML=icon('pulse')+(bpm===92?'中速':bpm===60?'很慢':'慢速')+' · '+bpm}},'on');
+ if(bpm!==76)speed.innerHTML=icon('pulse')+(bpm===92?'中速':'很慢')+' · '+bpm;
+ say('先在蓝色区域试拍几下，练习时可以调慢速度。');
+ let live=false,target=0,interval,hits=[],taps=[],extra=0;
+ function tap(){
+  if(!unlock()||state.won||(busy&&!live))return;
+  const now=ctx.currentTime;clickBeat(now,true);pup.pulse();board.classList.add('flash');later(85,()=>board.classList.remove('flash'));
+  if(!live)return;
+  const x=(now-target)/interval;if(x<-.42)return;
+  const i=Math.round(x),diff=(x-i)*interval;
+  if(i<0||i>3||hits[i]!==undefined||taps[i]){extra++;return}
+  taps[i]=true;
+  const ok=pattern[i]&&Math.abs(diff)<=Math.min(.23,.32*interval);
+  hits[i]=ok?'准':!pattern[i]?'要停':diff<0?'早了':'晚了';
+  circles[i].classList.add(ok?'got':'miss');circles[i].querySelector('small').textContent=hits[i]
+ }
+ board.onpointerdown=e=>{e.preventDefault();tap()};state.tap=tap;
+ function go(practice){
+  if(busy||!unlock())return;
+  busy=true;live=practice;interval=60/bpm;hits=[];taps=[];extra=0;
+  [demo,run,speed].forEach(b=>b.disabled=true);
+  circles.forEach(c=>{c.classList.remove('got','miss','hot');c.querySelector('small').textContent=''});
+  const t0=ctx.currentTime+.12;target=t0+(practice?interval*4:0);
+  if(practice){
+   for(let i=0;i<4;i++){
+    const t=t0+i*interval;clickBeat(t,false,true);
+    later((t-ctx.currentTime)*1000,()=>say('预备　'+(4-i)+'　·　倒数完，第一拍就点下去。'))
+   }
+  }else say('先听我拍，眼睛跟着光圈走。');
+  for(let i=0;i<4;i++){
+   const t=target+interval*i;
+   clickBeat(t,false,true);if(pattern[i]&&!practice)clickBeat(t,i===0);
+   later((t-ctx.currentTime)*1000,()=>{
+    if(!i&&practice)say('轮到你了，轻点蓝色区域！','ok');
+    if(pattern[i]&&!practice)pup.pulse();
+    circles[i].classList.add('hot');later(1000*interval*.68,()=>circles[i].classList.remove('hot'))
+   })
+  }
+  later((target+interval*3.65-ctx.currentTime)*1000,()=>{
+   live=false;busy=false;[demo,run,speed].forEach(b=>b.disabled=false);
+   if(!practice){say('点「跟我拍」，听四拍预备后开始。');run.className='primary';demo.className='';return}
+   let wrong=-1;
+   pattern.forEach((on,i)=>{
+    let res=hits[i]||(on?'漏了':'停得好');
+    if((on?res!=='准':!!hits[i])&&wrong===-1)wrong=i;
+    circles[i].classList.add(res==='准'||res==='停得好'?'got':'miss');circles[i].querySelector('small').textContent=res
+   });
+   if(wrong<0&&!extra){won(pattern.includes(0)?'拍得稳，空拍也留出来了！':'四拍都对齐了，真稳！');speed.disabled=true;return}
+   let msg=wrong<0?'多拍了一下，试着每次只点一下。':'第 '+(wrong+1)+' 拍'+({早了:'早了一点，等光圈亮起来。',晚了:'稍慢一点点，下次提早些。',要停:'要休息，默数就好。'}[hits[wrong]]||'漏掉了，跟着数一遍。');
+   miss(msg);run.innerHTML=icon('redo')+'再拍一次';
+   if(state.errors>=2&&bpm>60){bpm=60;speed.innerHTML=icon('pulse')+'很慢 · 60';say(msg+' 已调慢。','oops')}
+   if(state.errors===3)act('先练手型','next',()=>start(2),'','skip')
+  })
+ }
+}
+function findKey(){
+ const which=step<3?step:step===3?0:pick([1,2]),n=[60,62,64][which],name=keyName(n);
+ const hints=['两枚黑键的左边，紧挨着的白键就是 Do。','两枚黑键中间，夹着一枚白键，那是 Re。','两枚黑键的右边，紧挨着的白键就是 Mi。'];
+ heading(step===3?'换个位置找 Do':'找到 '+name,step<3?hints[which]:'琴键挪了位置。关掉音名，你还能认出它吗？');
+ keyboard([53,53,53,55,52][step],step===3?10:11);board.classList.toggle('hideNames',step>0);state.target=n;
+ if(step<3){mark(61,'','target');mark(63,'','target')}
+ say(step<3?'先找到一组两枚的黑键，再看旁边的白键。':'看看黑键是怎么分组的。');
+ state.demo=()=>{if(!busy)tone(n,null,.65)};
+ act('听听 '+name,'sound',state.demo,'primary');act('给个提示','bulb',()=>{state.usedHelp=true;mark(n,'★');say(hints[which])});
+ state.onKey=k=>{
+  if(k===n){unmark();mark(k,name);won(name+' 找到了！'+hints[which]);return}
+  miss(isBlack(k)?'试试黑键旁的白键。':k<n?'再往右找，音要高一点。':'再往左找，音要低一点。');
+  if(state.errors>1){mark(61);mark(63);say(hints[which])}
+ }
+}
+function stepsTags(count){
+ $('extra').innerHTML=Array.from({length:count},(_,i)=>'<span class="tag'+(i===0?' focus':'')+'">·</span>').join('');
+ return all('#extra .tag')
+}
+function echo(){
+ const pool=day.level===1?[60,62,64]:day.level===2?[60,62,64,65]:[60,62,64,65,67];
+ const ns=state.notes=[],len=[2,3,3,4][step];
+ while(ns.length<len){
+  let n=pick(pool);if(ns.length===0||n!==ns[ns.length-1]||step>1&&Math.random()<.25)ns.push(n)
+ }
+ heading('做小满的回声','只用 '+pool.map(keyName).join('、')+'。'+(step===0?'先看我弹，再照顺序弹回来。':'听完再弹，一次记不住就再听一遍。'));
+ keyboard();keyTools();let i=0,heard=false;
+ const tags=stepsTags(len);
+ function help(){unmark();if(i<len)mark(ns[i],'★')}
+ function play(show){
+  if(busy)return;
+  if(!state.won){i=0;heard=false;unmark();tags.forEach(t=>{t.className='tag';t.textContent='·'});say('先听完，再轮到你。')}
+  playNotes(ns,.73,(n,j)=>{
+   if(show)light(n,465);
+   if(state.won)return;
+   tags[j].classList.add('focus');tags[j].textContent=show?keyName(n):'♪';
+   later(510,()=>{tags[j].classList.remove('focus');tags[j].textContent='·'})
+  },()=>{
+   if(state.won)return;
+   heard=true;tags[0].classList.add('focus');say('轮到你了。轻轻弹，顺序对就好。')
+  })
+ }
+ state.demo=()=>play(true);act('听一听','play',()=>play(!step),'primary','listen');
+ act('看着弹','eye',()=>{if(!busy){state.usedHelp=true;play(true)}});
+ say('可以先把几个音弹一遍，听清它们的区别。');
+ state.onKey=k=>{
+  if(!heard){say('准备好后，点「听一听」。');return}
+  if(ns[i]!==k){miss(k<ns[i]?'往右一点，找一个更高的音。':'往左一点，找一个更低的音。');if(state.errors>=2)help();return}
+  unmark();tags[i].textContent=keyName(k);tags[i++].className='tag yes';
+  if(i===len)won('小满听到了！'+len+' 个音的顺序全对。');
+  else{tags[i].classList.add('focus');say('对了，再想想下一个音。','ok')}
+ }
+}
+
+const fingers=['拇指','食指','中指','无名指','小指'];
+function drawHands(quiz=false,callback){
+ resetBoard('hands');
+ for(let side of ['左','右']){
+  const h=document.createElement('div');h.className='hand '+(side==='左'?'left':'right');
+  h.innerHTML='<svg viewBox="0 0 300 230" aria-hidden="true"><path d="M109 230 Q106 207 83 194 L22 146 Q9 134 18 122 Q27 109 42 119 L79 145 Q85 147 82 133 L69 53 C65 26 101 21 106 45 L119 108 Q122 112 122 104 L121 27 C121 1 158 1 159 27 L162 104 Q164 111 167 105 L178 47 C182 21 218 29 215 55 L205 117 Q205 127 212 120 L233 80 C244 57 274 72 267 94 L241 164 Q235 181 216 206 Q211 217 211 230Z" fill="#f4c29c" stroke="#ffdfbc" stroke-width="3"/><path d="M85 149 Q110 163 112 186 M124 210 Q152 215 190 210" stroke="#db946b" stroke-width="3" stroke-linecap="round" fill="none"/></svg>';
+  [[35,132],[87,48],[140,27],[196,49],[249,88]].forEach(([x,y],i)=>{
+   const f=document.createElement('button');f.id=side+(i+1);f.className='finger';f.style.left=(side==='右'?x:300-x)/3+'%';f.style.top=y/2.30+'%';
+   f.setAttribute('aria-label',side+'手'+fingers[i]);f.textContent=quiz?'?':i+1;
+   f.onclick=()=>{if(!busy&&!state.won)callback?.(side,i+1,f)};h.append(f)
+  });
+  let l=document.createElement('span');l.className='handname';l.textContent=side+'手';h.append(l);board.append(h)
+ }
+}
+function glowFinger(side,f,ms=500){
+ const el=$(side+f);if(!el)return;el.classList.add('glow');later(ms,()=>el.classList.remove('glow'))
+}
+function hands(){
+ const side=step%2?'左':'右',right=side==='右',keys=[60,62,64],finger=n=>(right?1+keys.indexOf(n):3-keys.indexOf(n));
+ if(step===0){
+  heading('让手放松下来','双脚踩稳，肩膀放松。把手放在膝盖上，感受自然的弧度。抬到桌面，手腕和前臂大致平齐。');
+  $('visual').innerHTML='<div role="img" class="posture" aria-label="侧面看，手腕自然平直，手指轻弯，拇指侧面落键"></div>';
+  drawHands(false,(s,f)=>{glowFinger(s,f);say(s+'手'+fingers[f-1]+'是 '+f+' 指。')});
+  say('像轻轻罩住一个小泡泡。手指自然弯，不用使劲拱。');
+  act('我试好了','check',()=>{step++;render()},'primary');act('家长提示','bulb',()=>journal(true));return
+ }
+ if(step===1){
+  heading('两只手，都是拇指 1','手背向上，拇指相对。从拇指数到小指，点一点两只手上的数字。');
+  let seen=new Set();const next=act('认一认手指','next',()=>{step++;render()},'primary');
+  next.disabled=true;
+  drawHands(false,(s,f,el)=>{
+   seen.add(el.id);el.classList.add('glow');tone((s==='右'?[60,62,64,65,67]:[60,59,57,55,53])[f-1],null,.35);
+   next.disabled=seen.size!==10;
+   say(s+'手 '+f+' 指是'+fingers[f-1]+'。'+(next.disabled?' 还有 '+(10-seen.size)+' 根。':' 两只手都认过了！'),'ok')
+  });
+  say('左手的数字从右往左读，右手从左往右读。');return
+ }
+ if(step<=3){
+  const target=state.finger=pick(step===2?[2,3,5]:[1,2,4,5]);state.side=side;
+  heading('哪根是'+side+'手 '+target+' 指？','看看自己的手，再点图上的问号。');
+  drawHands(true,(s,f,el)=>{
+   el.textContent=f;
+   if(s!==side){miss('你点的是'+s+'手。换到'+side+'手试试。');return}
+   if(f!==target){miss('这是'+fingers[f-1]+'，是 '+f+' 指。试试'+fingers[target-1]+'。');return}
+   el.classList.add('glow');tone(64,null,.5);won('对了，'+s+'手的'+fingers[f-1]+'就是 '+f+' 指。')
+  });
+  act('提示','bulb',()=>{state.usedHelp=true;say('从拇指数到 '+target+'，它是'+fingers[target-1]+'。')});
+  say('手背向上看，先找出拇指的位置。');return
+ }
+ if(step<=5){
+  const order=right?[1,2,3,2,1]:[3,2,1,2,3];
+  heading(side+'手在桌上走一走','把 '+order.slice(0,3).join('、')+' 指轻放桌面。看亮起的指号，跟着一根根轻点桌面。拇指用侧面，其他手指用指尖。');
+  drawHands(false,(s,f)=>{glowFinger(s,f);say(s+'手 '+f+' 指，是'+fingers[f-1]+'。')});
+  const demo=act('看示范','play',()=>{
+   if(!unlock()||busy)return;
+   demo.disabled=true;next.disabled=true;busy=true;say('先看一遍，再跟着点点桌面。');
+   const t=ctx.currentTime+.12;
+   order.forEach((f,i)=>{
+    clickBeat(t+i*.85,i===0);
+    later(120+i*850,()=>{glowFinger(side,f,605);say(side+'手 '+f+' 指　·　'+fingers[f-1])})
+   });
+   later(4460,()=>{busy=false;demo.disabled=false;next.disabled=false;demo.innerHTML=icon('redo')+'再看一次';say('手腕舒服吗？可以慢一点再试一遍。')})
+  },'primary','showHand');
+  const next=act('我试过了','check',()=>{step++;render()},'','tried');next.disabled=true;
+  say('这一步自己检查。放松就好，其他手指不用刻意抬高。');return
+ }
+ const ns=state.notes=right?[60,62,64,62,60]:[64,62,60,62,64];
+ heading(side+'手上琴键','让'+side+'手的'+(right?'拇指':'中指')+'轻放在 Do 上。照着指号，一个一个弹。');
+ const tags=stepsTags(ns.length);tags.forEach((t,i)=>t.textContent=finger(ns[i]));
+ keyboard(48,15);
+ let pos=0;
+ function remind(){
+  unmark();keys.forEach(n=>mark(n,finger(n),n===ns[pos]?'target':''));
+  say(side+'手 '+finger(ns[pos])+' 指（'+fingers[finger(ns[pos])-1]+'）弹 '+keyName(ns[pos])+'。不用撑开手。')
+ }
+ remind();
+ act('看一遍','play',()=>{if(busy)return;unmark();playNotes(ns,.85,(n,i)=>{light(n,515);say(side+'手 '+finger(n)+' 指弹 '+keyName(n)+'。')},remind)},'primary');
+ act('复习手型','hand',()=>journal(true));opt('试音','sound',()=>{if(!busy)tone(60,null,.5)});
+ state.onKey=n=>{
+  if(n!==ns[pos]){miss('看金色琴键，用'+side+'手 '+finger(ns[pos])+' 指试试。');return}
+  tags[pos++].className='tag yes';
+  if(pos===ns.length){unmark();won('琴键顺序对了。你用的是图上的手指吗？')}
+  else{tags[pos].classList.add('focus');remind()}
+ }
+}
+
+// Each station has a postcard. Earlier completed stations count, too.
+const pup=(()=>{
+ const scenes=['月光湖','萤火森林','晨光花谷','山间琴房','极光云海'];
+ const memories=[
+  '你听出了声音的方向。连湖上的小星星都靠过来听啦！',
+  '四拍走稳了，轮到小鸟跟着你打拍子。',
+  '左手、右手，都从拇指数起。来，和我击个掌！',
+  '找到了两枚黑键，就能找到旁边的 Do。',
+  '我弹一句，你回一句。现在换你出题给我吧！'
+ ];
+ const cheers=[
+  ['你的耳朵真灵！','听对啦，击个掌！'],
+  ['我们合拍啦！','拍子稳稳的！'],
+  ['和我的小爪子击掌！','手指找对啦！'],
+  ['找到啦！','对，就是这个音！'],
+  ['我听到回声了！','你把它记住啦！']
+ ];
+ const greetings=[
+  ['汪！我叫小满。','再摸摸我的耳朵吧！','我最喜欢和你一起听。'],
+  ['小鸟也来听鼓啦！','要和我一起打拍子吗？','你拍一下，我拍一下。'],
+  ['来击个掌！','先让肩膀放个假。','我有四只爪子哦！'],
+  ['帮我找找 Do 吧！','你发现黑键的秘密了吗？','轮到你弹给我听啦！'],
+  ['一起去云朵上玩吧！','耳朵准备好了吗？','我会等你慢慢弹。'],
+  ['弹几个音，考考我吧！','我能记住六个音哦！']
+ ];
+ const paw='<svg class="pawSvg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><ellipse cx="5.4" cy="12.5" rx="3.2" ry="4.55" transform="rotate(-26 5.4 12.5)"/><ellipse cx="12.4" cy="7.4" rx="3.25" ry="4.7" transform="rotate(-8 12.4 7.4)"/><ellipse cx="20.1" cy="7.5" rx="3.25" ry="4.7" transform="rotate(8 20.1 7.5)"/><ellipse cx="26.8" cy="12.5" rx="3.2" ry="4.55" transform="rotate(24 26.8 12.5)"/><path d="M16 14c-4 0-5 3-8 6-5 5-1 11 5 8.2 2-.9 4-.9 6 0C25 31 29 25 24 20c-3-3-4-6-8-6Z"/></svg>';
+ paths.album='M6 2h15v17H6zM3 6H2v16h15v-1M7 15l5-5 3 3 2-2 4 4M16 6h1';
+ const dog=$('pet'),msg=$('petMsg'),album=$('album'),art=all('#ill img');
+ let memory=[],bubbleTimer,petNumber=0,spot=0,active=0,autoclear=false;
+ for(let i=0;i<22;i++){
+  const point=document.createElement('i');point.className='mote';
+  point.style.cssText='top:'+(12+i*31%89)+'%;left:'+(48+i*13%51)+'%;animation-delay:-'+(i*.67)+'s;animation-duration:'+(4+i%5)+'s';
+  $('sky').append(point)
+ }
+ const owned=i=>Object.values(saved).some(d=>d.done?.includes(i));
+ function idle(){
+  dog.classList.remove('talk');
+  msg.innerHTML=paw+(mode===5&&memory.length&&!recording?'听小满学你弹':'摸摸小满')
+ }
+ function bubble(text,ms=2100){
+  if(dog.hidden)return;
+  clearTimeout(bubbleTimer);msg.innerHTML=paw;msg.append(document.createTextNode(text));dog.classList.add('talk');
+  bubbleTimer=setTimeout(idle,ms)
+ }
+ function hearts(){
+  if(dog.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const bounds=dog.getBoundingClientRect(),scene=$('scene').getBoundingClientRect();
+  for(let i=0;i<5;i++){
+   const el=document.createElement('span'),dir=i%2?1:-1;
+   el.className='petHeart';el.setAttribute('aria-hidden','true');
+   el.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" stroke="#fff4d6" stroke-width="1.4"><path d="M12 21C10 18 1 13 1 7.6 1 2 8-.5 12 5 16-.5 23 2 23 7.6 23 13 14 19 12 21Z"/></svg>';
+   el.style.cssText='width:'+(17+6*(i%3))+'px;left:'+(bounds.left-scene.left+bounds.width*(.47+dir*(.26+Math.random()*.13)))+'px;top:'+(bounds.top-scene.top+bounds.height*(.20+Math.random()*.34))+'px;--dx:'+dir*(15+Math.random()*40)+'px;--tilt:'+dir*22+'deg;animation-delay:'+i*55+'ms;opacity:0;color:'+(i%2?'#ffbc63':'#ff7792');
+   $('scene').append(el);setTimeout(()=>el.remove(),1750)
+  }
+ }
+ dog.onclick=()=>{
+  if(busy)return;
+  if(mode===5&&memory.length&&!recording){mimic();return}
+  hearts();const lines=greetings[mode];bubble(lines[petNumber++%lines.length])
+ };
+ function display(){
+  clearTimeout(bubbleTimer);memory=[];autoclear=false;petNumber=0;
+  const stage=mode===5?3:mode;
+  art.forEach((img,i)=>img.classList.toggle('show',stage===i));
+  dog.hidden=mode===2&&step===0;$('scene').classList.toggle('shape',dog.hidden);
+  $('chapter').textContent=mode===5?'小满的琴房　·　自由弹奏':'第 '+(mode+1)+' 站　·　'+scenes[mode];
+  const now=document.querySelector('#dots .now');if(now)now.innerHTML=paw;
+  idle();all('.petHeart').forEach(el=>el.remove())
+ }
+ function success(){
+  hearts();
+  bubble(step+1===totals[mode]?'收到一张小满的明信片！':pick(cheers[mode]),2200)
+ }
+ function pulse(){
+  const el=$('artPulse');el.classList.remove('rap');void el.offsetWidth;el.classList.add('rap')
+ }
+ function freeControls(){
+  const t=document.createElement('div');t.id='repeatTrail';t.setAttribute('aria-label','小满记住的琴键');$('extra').append(t);
+  const btn=act('小满学我','',mimic,'primary','mimic');btn.insertAdjacentHTML('afterbegin',paw);
+  trail()
+ }
+ function trail(){
+  if(!$('repeatTrail'))return;
+  $('repeatTrail').innerHTML=Array.from({length:6},(_,i)=>memory[i]?'<span class="filled">'+keyName(memory[i].n)+'</span>':'<span>'+paw+'</span>').join('');
+  idle()
+ }
+ function capture(item){
+  if(recording||busy)return;
+  if(autoclear||memory.length&&item.start-memory[memory.length-1].t>3.5)memory=[];
+  autoclear=false;
+  const ev={n:item.n,t:item.start,d:.36};memory.push(ev);item.event=ev;
+  if(memory.length>6)memory.shift();trail();
+  say('小满记住了 '+memory.length+' 个音。点「小满学我」听听看。');
+ }
+ function mimic(){
+  if(busy||recording)return;
+  if(!memory.length){bubble('先弹给我听吧！');say('先在琴键上随便弹几个音，小满会跟着你学。');return}
+  if(!unlock())return;
+  busy=true;autoclear=true;
+  $('actions').replaceChildren();
+  act('停一下','stop',()=>{cancel();freeButtons()},'primary');
+  const notes=all('#repeatTrail span'),t0=ctx.currentTime+.14;
+  let end=0;
+  bubble('换我来弹！');say('我的小爪子跟上了吗？听一听节奏。','ok');
+  memory.forEach(({n,t,d},i)=>{
+   const offset=t-memory[0].t,length=Math.min(3,d);
+   end=Math.max(end,offset+length);tone(n,t0+offset,length);
+   later(140+offset*1000,()=>{
+    notes[i]?.classList.add('playing');light(n,Math.max(190,length*1000));
+    const k=$('k'+n);if(k&&!k.querySelector('.pawSvg'))k.insertAdjacentHTML('beforeend',paw);
+    later(Math.max(200,length*1000),()=>{notes[i]?.classList.remove('playing');k?.querySelector('.pawSvg')?.remove()})
+   })
+  });
+  later(520+end*1000,()=>{busy=false;freeButtons();hearts();bubble('再给我出一道题吧！');say('弹新的音就能开始下一轮。','ok')})
+ }
+ function closeBook(){
+  album.hidden=true;['scene','lower'].forEach(id=>$(id).inert=false);document.querySelector('header').inert=false
+ }
+ function openBook(which=mode){
+  hideSheet();
+  const mine=scenes.map((_,i)=>i).filter(owned);
+  active=mine.includes(which)?which:mine[0];album.hidden=false;
+  ['scene','lower'].forEach(id=>$(id).inert=true);document.querySelector('header').inert=true;
+  $('bookCount').textContent='小满的相册　'+mine.length+' / 5';
+  $('shelf').replaceChildren();
+  function select(i){
+   active=i;const pic=art[i??0].cloneNode(false);
+   const txt=document.createElement('p');
+   txt.innerHTML=i===undefined?'<b>收集小满的明信片</b>和我练完一站，就能留下一张回忆。':'<b>'+scenes[i]+'</b>'+memories[i];
+   $('postcard').replaceChildren(pic,txt);
+   all('#shelf button').forEach((b,j)=>b.classList.toggle('mp',j===i))
+  }
+  scenes.forEach((name,i)=>{
+   const b=document.createElement('button');
+   if(owned(i)){b.append(art[i].cloneNode(false));b.onclick=()=>select(i)}
+   else{b.innerHTML='<span>'+paw+'</span>';b.onclick=()=>{closeBook();start(i)}}
+   b.append(document.createTextNode(name));b.setAttribute('aria-label',name+(owned(i)?'，查看明信片':'，去练习'));$('shelf').append(b)
+  });
+  select(active);$('closeBook').focus()
+ }
+ function reward(){
+  act('小满相册','album',()=>openBook(mode),'','albumNow');
+  bubble('这张明信片送给你！',2800)
+ }
+ $('closeBook').innerHTML=icon('close');$('closeBook').onclick=closeBook;
+ album.onclick=e=>{if(e.target===album)closeBook()};
+ document.addEventListener('keydown',e=>{
+  if(album.hidden)return;
+  if(e.key==='Escape')closeBook();
+  e.stopImmediatePropagation()
+ },true);
+ return {display,success,pulse,paw,capture,freeControls,reward,openBook}
+})();
+
+const language=(()=>{
+ const words=new Map(wordList.trim().split('\n').map(l=>l.trim().split('|')));
+ const clean=s=>s.trim().replace(/\s+/g,' ');
+ const get=s=>words.get(clean(s))||s;
+ const hand=s=>s==='左'?'left':'right';
+ const finger=s=>get(s);
+ const rules=[
+ [/^第 (\d+) 站 · (.+)$/,(_,i,x)=>'Stop '+i+' · '+get(x)],
+ [/^(.+)，完成！$/,(_,m)=>get(m)+' complete!'],
+ [/^去(听高低|拍节奏|练手型|认琴键|小回声|自由弹)$/,(_,m)=>'Next · '+get(m)],
+ [/^(慢速|中速|很慢) · (\d+)$/,(_,s,n)=>get(s)+' · '+n],
+ [/^预备 (\d+) · .+$/,(_,n)=>'Ready · '+n+' · Start on the first beat.'],
+ [/^第 (\d+) 拍(.+)$/,(_,n,t)=>'Beat '+n+' · '+(t.includes('早了')?'Early. Wait for the light.':t.includes('慢一')?'Late. Tap a bit sooner.':t.includes('休息')?'Rest here. Count quietly.':'Missed. Count along.')+(t.includes('调慢')?' Slower now.':'')],
+ [/^多拍了一下，.*调慢。$/,()=>'An extra tap. Try once per beat at this slower speed.'],
+ [/^找到 (.+)$/,(_,n)=>'Find '+n],
+ [/^听听 (.+)$/,(_,n)=>'Hear '+n],
+ [/^(\w+) 找到了！(.+)$/,(_,n,t)=>'Yes, '+n+'! '+get(t)],
+ [/^只用 (.+?)。(.+)$/,(_,ns,t)=>'Use '+ns.replaceAll('、',', ')+'. '+(t.startsWith('先看')?'Watch, then play in order.':'Listen, then echo. Replay if you like.')],
+ [/^小满听到了！(\d+) 个音的顺序全对。$/,(_,n)=>'You got all '+n+' notes in order!'],
+ [/^([左右])手(拇指|食指|中指|无名指|小指)$/,(_,h,f)=>get(h+'手')+' '+finger(f)],
+ [/^([左右])手(.+?)是 (\d) 指。$/,(_,h,f,n)=>get(h+'手')+' '+finger(f)+' is finger '+n+'.'],
+ [/^([左右])手 (\d) 指是(.+?)。 ?(.*)$/,(_,h,n,f,t)=>get(h+'手')+' '+n+' is your '+finger(f)+'. '+(t.includes('还有')?t.match(/\d+/)[0]+' to go.':'Both hands done!')],
+ [/^哪根是([左右])手 (\d) 指？$/,(_,h,n)=>get(h+'手')+' finger '+n+'?'],
+ [/^你点的是([左右])手。换到([左右])手试试。$/,(_,a,b)=>'That was your '+hand(a)+' hand. Try your '+hand(b)+' hand.'],
+ [/^这是(.+?)，是 (\d) 指。试试(.+?)。$/,(_,a,n,b)=>"That's your "+finger(a)+', finger '+n+'. Try your '+finger(b)+'.'],
+ [/^对了，([左右])手的(.+?)就是 (\d) 指。$/,(_,h,f,n)=>'Yes, your '+hand(h)+' '+finger(f)+' is finger '+n+'.'],
+ [/^从拇指数到 (\d)，它是(.+?)。$/,(_,n,f)=>'Count from your thumb to '+n+'. Find the '+finger(f)+'.'],
+ [/^([左右])手在桌上走一走$/,(_,h)=>get(h+'手')+' hand walk'],
+ [/^把 (.+?) 指轻放桌面。.*$/,(_,s)=>'Rest fingers '+s.replaceAll('、',', ')+' on the table. Tap one at a time. Use your fingertips and the side of your thumb.'],
+ [/^([左右])手 (\d) 指，是(.+?)。$/,(_,h,n,f)=>get(h+'手')+' hand · '+n+' · '+finger(f)],
+ [/^([左右])手 (\d) 指 · (.+)$/,(_,h,n,f)=>get(h+'手')+' hand · '+n+' · '+finger(f)],
+ [/^([左右])手上琴键$/,(_,h)=>get(h+'手')+' hand on keys'],
+ [/^让([左右])手的(.+?)轻放在 Do 上。.*$/,(_,h,f)=>'Put your '+hand(h)+' '+finger(f)+' on Do. Follow the numbers one at a time.'],
+ [/^([左右])手 (\d) 指（(.+?)）弹 (\w+)。.*$/,(_,h,n,f,k)=>get(h+'手')+' '+finger(f)+' ('+n+') on '+k+'. No stretching.'],
+ [/^([左右])手 (\d) 指弹 (\w+)。$/,(_,h,n,k)=>get(h+'手')+' hand, finger '+n+' on '+k+'.'],
+ [/^看金色琴键，用([左右])手 (\d) 指试试。$/,(_,h,n)=>'Try the gold key with finger '+n+' on your '+hand(h)+' hand.'],
+ [/^小满记住了 (\d+) 个音。.*$/,(_,n)=>'Milo remembers '+n+(+n===1?' note.':' notes.')+' Tap Copy me.'],
+ [/^小满的相册 (.+)$/,(_,n)=>'Milo’s album · '+n],
+ [/^(.+?)，(查看明信片|去练习)$/,(_,s,a)=>get(s)+(a==='去练习'?' · Practice':' · View card')],
+ [/^正在记下第 (\d+) 个音。.*$/,(_,n)=>'Recording note '+n+'. Tap Done to play it back.'],
+ [/^记下了 (\d+) 个音。.*$/,(_,n)=>n+' notes saved. A new take replaces this one.'],
+ [/^颗星。独立一次完成 (.+) 道互动题。$/,(_,n)=>' · First try without help: '+n+'.'],
+ [/^颗星。每练完一站就能点亮一颗星。$/,()=>' · Earn a star for each stop.']
+ ];
+ const han=/[\u3400-\u9fff]/;
+ const missing=new Set();
+ function translate(txt){
+  let s=clean(txt);if(words.has(s))return words.get(s);
+  for(const [pattern,func] of rules){const m=s.match(pattern);if(m)return func(...m)}
+  missing.add(s);return s;
+ }
+ const menu=$('language');let lang='zh';
+ try{lang=localStorage.getItem('piano-lang')||'zh'}catch{}
+ const shared=location.hash.match(/lang=(en|zh|bi)/);if(shared)lang=shared[1];
+ if(!['zh','bi','en'].includes(lang))lang='zh';
+ const texts=new WeakMap(),attrs=new WeakMap();
+ function phrase(el,cn,en){
+  const t=document.createElement('x-words');texts.set(t,[cn,en]);update(t);el.append(t);return t
+ }
+ function update(el){
+  const [cn,en]=texts.get(el);
+  el.textContent=lang==='en'?en:cn;
+  if(lang==='bi'&&cn!==en){const sub=document.createElement('x-en');sub.lang='en';sub.textContent=en;el.append(sub)}
+ }
+ function handle(t){
+  if(!t.parentElement||!han.test(t.data)||t.parentElement.closest('script,style,svg,title,x-words,#language,[data-own]'))return;
+  const cn=t.data;const e=document.createElement('x-words');texts.set(e,[cn,translate(cn)]);update(e);t.replaceWith(e)
+ }
+ function label(el,name){
+  let val=el.getAttribute(name);if(!val)return;
+  const a=attrs.get(el)||{};
+  if(!a[name]||val!==a[name].last){
+   if(!han.test(val))return;
+   a[name]={cn:val,en:translate(val)};attrs.set(el,a)
+  }
+  let pair=a[name];pair.last=lang==='zh'?pair.cn:lang==='en'?pair.en:pair.cn+' · '+pair.en;
+  if(pair.last!==val)el.setAttribute(name,pair.last)
+ }
+ function scan(obj){
+  if(!obj||!obj.isConnected)return;
+  if(obj.nodeType===3)return handle(obj);
+  if(obj.nodeType!==1||obj.closest('script,style,x-words,svg,#language,[data-own]'))return;
+  const list=[obj,...obj.querySelectorAll('[aria-label],[alt]')];
+  list.forEach(el=>{label(el,'alt');label(el,'aria-label')});
+  const walker=document.createTreeWalker(obj,NodeFilter.SHOW_TEXT),ts=[];
+  while(walker.nextNode())ts.push(walker.currentNode);
+  ts.forEach(handle)
+ }
+ function top(){
+  document.documentElement.lang=lang==='en'?'en':'zh-CN';document.documentElement.dataset.lang=lang;
+  document.title=lang==='en'?'Starlight Piano · Learn with Milo':lang==='zh'?'星光琴房 · 和小满一起学琴':'星光琴房 · Starlight Piano';
+  const labels=lang==='en'?['Chinese','Bilingual','English']:['中文','双语','English'];
+  Array.from(menu.children).forEach((b,i)=>{b.textContent=labels[i];b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
+ }
+ const observer=new MutationObserver(entries=>{
+  for(let rec of entries){
+   if(rec.type==='attributes')label(rec.target,rec.attributeName);
+   else if(rec.type==='characterData')handle(rec.target);
+   else rec.addedNodes.forEach(scan)
+  }
+ });
+ function boot(){
+  top();scan($('room'));
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['alt','aria-label']});
+  menu.onclick=e=>{
+   const b=e.target.closest('button');if(!b||lang===b.dataset.lang)return;
+   lang=b.dataset.lang;try{localStorage.setItem('piano-lang',lang)}catch{}
+   top();all('x-words').forEach(t=>{if(texts.has(t))update(t)});
+   all('[alt],[aria-label]').forEach(el=>{label(el,'aria-label');label(el,'alt')});
+   tutor.changeLanguage();
+  }
+ }
+ return {boot,phrase,missing,translate,get code(){return lang},choose:(zh,en)=>lang==='zh'?zh:lang==='en'?en:zh+' / '+en}
+})();
+
+const tutor=(()=>{
+ let active=true,d=0,part=0,reading=false,speech=null,epoch=0,done=[],partWon=false,stageLang='',notes=[],pos=0;
+ let recordingBeat=false,beatZero=0,tapped=[],badBeat=false,waitingAnswer=false,answer=[],cache=new Map();
+ const labels=['小满讲解','看示范','试一试'],eng=['Lesson','Demo','Your turn'];
+ const bin=(id,cn,en)=>{let el=$(id);el.replaceChildren();language.phrase(el,cn,en)};
+ const phrase=(cn,en)=>language.choose(cn,en);
+ function button(el,ic,cn,en){
+  el.innerHTML=icon(ic);language.phrase(el,cn,en)
+ }
+ function tell(c,e,cl=''){
+  $('hint').className=cl;$('hint').innerHTML=icon(cl==='ok'?'check':'bulb');language.phrase($('hint'),c,e)
+ }
+ function load(){
+  try{let x=JSON.parse(localStorage.getItem('milo-week-1')||'{}');done=Array.isArray(x.done)?x.done:[];d=Number.isInteger(x.d)&&x.d>=0&&x.d<7?x.d:0}catch{}
+ }
+ function saveWeek(){try{localStorage.setItem('milo-week-1',JSON.stringify({d,done}))}catch{}}
+ function header(){
+  $('teacherBtn').setAttribute('aria-pressed',active);$('practiceBtn').setAttribute('aria-pressed',!active);
+  $('room').classList.toggle('school',active);$('calendar').replaceChildren();
+  lessons.forEach((lesson,i)=>{
+   const b=document.createElement('button');b.dataset.day=i;b.setAttribute('aria-pressed',d===i?'true':'false');
+   b.setAttribute('title',phrase(...lesson.title));
+   if(done.includes(i))b.innerHTML=icon('check');
+   language.phrase(b,'第 '+(i+1)+' 天','Day '+(i+1));b.onclick=()=>{enter(i)};$('calendar').append(b)
+  })
+ }
+ function stop(){
+  epoch++;reading=false;stageLang='';recordingBeat=false;
+  if(speech){speech.onended=null;try{speech.stop()}catch{}speech.disconnect();speech=null}
+  cancel();$('voiceLamp').hidden=true;
+  all('#board .hot,.finger.glow').forEach(x=>x.classList.remove('hot','glow'));
+ }
+ function enter(n=d){
+  if(recording)endTake();
+  active=true;d=n;part=0;partWon=false;mode=0;step=0;
+  saveWeek();header();reset()
+ }
+ function practice(){
+  if(!active)return;
+  stop();active=false;header();hideSheet();start([0,3,1,1,2,2,4][d])
+ }
+ function desk(){
+  const lesson=lessons[d];$('ticker').replaceChildren();
+  $('when').textContent=phrase('第 '+(d+1)+' 天','Day '+(d+1));
+  for(let i=0;i<3;i++){
+   const p=document.createElement('i');if(i<=part)p.classList.add('lit');$('ticker').append(p)
+  }
+  $('when').textContent+='  ·  '+phrase(labels[part],eng[part]);
+  bin('subject',...lesson.title);
+  $('captions').replaceChildren();
+  for(const [i,code] of ['zh','en'].entries()){
+   if(language.code!=='bi'&&language.code!==code)continue;
+   const txt=document.createElement('p');txt.lang=code==='zh'?'zh-CN':'en';txt.className=code;
+   txt.textContent=lesson.lines[part][i];
+   if(stageLang===code)txt.classList.add('speaking');
+   $('captions').append(txt)
+  }
+  $('voiceLamp').hidden=!reading||!stageLang;
+  $('voiceLamp').querySelector('span').textContent=stageLang==='zh'?'中文':'English';
+  if(reading)button($('speak'),'stop','停止讲解','Stop');
+  else button($('speak'),'sound',part===0?'听小满讲':'再听这段',part===0?'Listen to Milo':'Replay');
+  $('before').hidden=!part;
+  button($('before'),'redo','上一段','Back');
+  $('after').hidden=part===2&&!partWon;
+  if(part<2)button($('after'),part===0?'play':'next',part===0?'看示范':'试一试',part===0?'Demo':'Try it');
+  else button($('after'),'next',d===6?'自由练习':'下一天',d===6?'Practice':'Next day');
+  $('teacherArt').classList.toggle('showHand',d===4&&part===0);
+  $('teacherArt').classList.toggle('posture',d===4&&part===0);
+  $('teacherArt').classList.toggle('active',reading)
+ }
+ function showBoard(){
+  pos=0;answer=[];waitingAnswer=false;$('options').replaceChildren();
+  if(d===2||d===3){
+   resetBoard('drum');board.tabIndex=0;board.setAttribute('role','button');board.setAttribute('aria-label','节拍板，跟拍时点这里');
+   board.innerHTML=notes.map((on,i)=>'<div class="beat '+(on?'':'skip')+'">'+(on?pup.paw+(i+1):'空')+'<small></small></div>').join('');
+   board.onpointerdown=e=>{e.preventDefault();tapBeat()};state.tap=tapBeat;
+  }else if(d===4){
+   drawHands(part===2,(side,f,el)=>{
+    if(part<2){glowFinger(side,f);tone(60+f,null,.2);return}
+    const want=pos===0?'右3':'左2';
+    if(side+f!==want){
+     tell(pos===0?'右手从拇指数到三。':'左手从拇指数到二。',pos===0?'Count to three from your right thumb.':'Count to two from your left thumb.','oops');return
+    }
+    el.classList.add('glow');el.textContent=f;tone(pos?62:64,null,.4);
+    if(++pos===2)finish();else tell('现在找左手二指。','Now find finger 2 on your left hand.','ok')
+   })
+  }else{
+   keyboard(d===5?48:53,d===5?15:11);board.classList.toggle('hideNames',d===1);
+   if(d===0){mark(55,'★');mark(67,'★')}
+   if(d===1&&part!==2){mark(61);mark(63)}
+   if(d===5)[60,62,64].forEach((n,i)=>mark(n,i+1,n===60&&part===2?'target':''));
+   if(d===6)[60,62,64].forEach(n=>mark(n,'','target'));
+   state.onKey=key
+  }
+ }
+ function option(c,e,fn){
+  const b=opt('','',fn,'on','classAction');language.phrase(b,c,e);return b
+ }
+ function taskHint(){
+  $('options').replaceChildren();
+  if(partWon){
+   tell(d===6&&done.length===7?'七天课完成！把你的小曲弹给家人听吧。':'做到了！可以重练，也可以继续。',d===6&&done.length===7?'All seven days complete. Play for your family!':'Well done! Try again or move on.','ok');
+   option('再练一次','Again',()=>move(2,false));return
+  }
+  if(part===0){tell('点「听小满讲」开始。每课有讲解、示范和练习。','Tap Listen to Milo for a lesson, a demo and a challenge.');return}
+  if(part===1){tell('先看一遍，等小满讲完再试。','Watch the demo, then take your turn.');return}
+  const hints=[
+   ['先弹高音，再弹低音。','Play the high star, then the low one.'],
+   ['找到一对黑键，依次弹 Do、Re、Mi。','Find the pair. Play Do, Re, Mi.'],
+   ['听完四声预备，跟拍四下。','Wait for four clicks, then tap four beats.'],
+   ['拍、拍、空、拍。','Tap, tap, rest, tap.'],
+   ['点右手三指，再点左手二指。','Tap right finger 3, then left finger 2.'],
+   ['右手按 1、2、3、2、1。','Right hand · 1, 2, 3, 2, 1.'],
+   ['回弹刚才的三个音。','Echo the three notes you heard.']
+  ];tell(...hints[d]);
+  if(d===2||d===3)option('开始','Start',runBeat);
+  if(d===6)option('再听三个音','Hear notes',()=>{if(!busy){pos=0;waitingAnswer=false;answer=[];taskHint();demo(()=>taskHint())}})
+ }
+ function key(n){
+  if(part!==2||partWon)return;
+  if(waitingAnswer){
+   answer.push({n,t:ctx.currentTime});
+   if(answer.length<3){tell('再选 '+(3-answer.length)+' 个音。','Choose '+(3-answer.length)+' more.');return}
+   busy=true;let end=.55;
+   const now=ctx.currentTime;
+   answer.forEach((item,i)=>{
+    if(i)end+=Math.min(1.8,item.t-answer[i-1].t);
+    tone(item.n,now+end,.36);later(end*1000,()=>light(item.n,300))
+   });
+   tell('换小满来模仿你！','Now Milo will copy you!');later(end*1000+500,()=>{busy=false;finish()});return
+  }
+  if(n!==notes[pos]){
+   const hint=notes[pos]>n;
+   tell(hint?'往右一点，找更高的音。':'往左一点，找更低的音。',hint?'Go right for a higher note.':'Go left for a lower note.','oops');
+   if(d===1||d===6)mark(notes[pos],'★');return
+  }
+  pos++;unmark();
+  if(pos===notes.length){
+   if(d!==6)return finish();
+   waitingAnswer=true;$('options').replaceChildren();
+   tell('轮到你出题，任选三个音弹给小满听！','Your turn! Play any three notes for Milo.','ok');return
+  }
+  if(d===5)[60,62,64].forEach((k,i)=>mark(k,i+1,k===notes[pos]?'target':''));
+  else mark(notes[pos],d===0?'★':keyName(notes[pos]),d===6?'':'target');
+  tell('对啦！还差 '+(notes.length-pos)+' 个音。','Yes! '+(notes.length-pos)+' to go.','ok')
+ }
+ function finish(){
+  state.won=partWon=true;if(!done.includes(d))done.push(d);
+  saveWeek();header();desk();taskHint();spark()
+ }
+ function runBeat(){
+  if(busy||!unlock()||partWon)return;
+  const els=all('.beat');els.forEach(e=>e.classList.remove('miss','got','hot'));
+  $('options').replaceChildren();tapped=[];badBeat=false;busy=recordingBeat=true;
+  const base=ctx.currentTime+.1;beatZero=base+3.4;
+  for(let i=0;i<8;i++){
+   clickBeat(base+i*.85,false,true);
+   later(100+850*i,()=>{
+    if(i<4)tell('预备　'+(4-i),'Ready · '+(4-i));
+    else{
+     tell('轮到你了！','Your turn!','ok');const el=els[i-4];
+     el.classList.add('hot');later(580,()=>el.classList.remove('hot'))
+    }
+   })
+  }
+  later(6650,()=>{
+   busy=recordingBeat=false;
+   if(!badBeat&&notes.every((v,i)=>!!v===!!tapped[i]))return finish();
+   const wrong=notes.findIndex((v,i)=>!!v!==!!tapped[i]);
+   if(wrong>=0)els[wrong].classList.add('miss');
+   tell(wrong===2&&d===3?'第三拍要休息，再试一次。':'别急，等四声预备后再跟着光圈拍。',wrong===2&&d===3?'Rest on beat three. Try again.':'Wait for four clicks. Then follow the lights.','oops');
+   option('再试一次','Retry',runBeat)
+  })
+ }
+ function tapBeat(){
+  if(!unlock()||reading||partWon)return;
+  clickBeat(ctx.currentTime,true);
+  if(!recordingBeat)return;
+  const at=(ctx.currentTime-beatZero)/.85;if(at<-.4)return;
+  const i=Math.round(at);
+  if(i<0||i>3||tapped[i]||!notes[i]||Math.abs(at-i)>.34)badBeat=true;
+  if(i>=0&&i<4){tapped[i]=true;all('.beat')[i].classList.add(notes[i]&&Math.abs(at-i)<=.34?'got':'miss')}
+ }
+ function reset(){
+  stop();state={};pos=0;
+  notes=[[67,55],[60,62,64],[1,1,1,1],[1,1,0,1],[],[60,62,64,62,60],[60,64,62]][d];
+  desk();showBoard();taskHint()
+ }
+ function demo(end){
+  if(!unlock())return;
+  busy=true;const time=ctx.currentTime+.15;
+  const sequence=d===4?[1,2,3,4,5]:d===0?[55,67]:notes;
+  const dt=d===4?.94:.85;
+  tell('看小满示范，跟着亮光走。','Watch Milo and follow the lights.');
+  sequence.forEach((n,i)=>{
+   const t=time+dt*i;
+   if(d===2||d===3){clickBeat(t,false,true);if(n)clickBeat(t,i===0)}
+   else if(d!==4)tone(n,t,.52);
+   later(150+i*dt*1000,()=>{
+    if(d===2||d===3){
+     const el=all('.beat')[i];el.classList.add('hot');later(590,()=>el.classList.remove('hot'))
+    }else if(d===4){glowFinger('左',n,670);glowFinger('右',n,670)}
+    else light(n,560)
+   })
+  });
+  later(250+sequence.length*dt*1000,()=>{busy=false;end()})
+ }
+ function move(p,auto){
+  part=p;partWon=false;reset();
+  if(auto)read();
+  else if(part===2&&d===6)demo(taskHint)
+ }
+ function read(){
+  if(!unlock())return;
+  stop();reading=busy=true;
+  const seq=epoch;
+  $('options').replaceChildren();tell('耳朵听，看亮起的文字。','Listen and follow the highlighted words.');
+  const langs=language.code==='bi'?['zh','en']:[language.code];
+  async function line(){
+   if(seq!==epoch)return;
+   if(!langs.length){
+    stageLang='';desk();
+    if(part===0){later(380,()=>move(1,true));return}
+    if(part===1){demo(()=>move(2,true));return}
+    reading=false;busy=false;desk();taskHint();if(d===6&&!partWon)demo(taskHint);return
+   }
+   const l=langs.shift(),id=d+'-'+part+'-'+(l==='zh'?0:1);
+   stageLang=l;desk();
+   try{
+    if(!cache.has(id)){
+     const raw=atob(voicePack[id]);let buf=new Uint8Array(raw.length);
+     for(let j=0;j<raw.length;j++)buf[j]=raw.charCodeAt(j);
+     const data=await new Promise((accept,reject)=>ctx.decodeAudioData(buf.buffer,accept,reject));
+     if(cache.size>7)cache.clear();cache.set(id,data)
+    }
+    if(seq!==epoch)return;
+    const s=speech=ctx.createBufferSource();s.buffer=cache.get(id);s.connect(master);
+    s.onended=()=>{s.disconnect();if(seq!==epoch)return;speech=null;later(230,line)};s.start()
+   }catch(e){if(seq!==epoch)return;stop();desk();taskHint();tell('请点重听，或直接读上面的文字。','Tap replay or read the text above.','oops')}
+  }
+  line()
+ }
+ function boot(){
+  load();$('teacherBtn').onclick=()=>{if(!active)enter()};$('practiceBtn').onclick=practice;
+  $('speak').onclick=()=>{
+   if(reading){reset();return}
+   if(partWon){partWon=false;reset()}
+   if(part===2)reset();read()
+  };
+  $('before').onclick=()=>move(part-1,false);
+  $('after').onclick=()=>{
+   if(part===0){move(1,false);demo(taskHint)}
+   else if(part===1)move(2,false);
+   else if(d===6)practice();
+   else enter(d+1)
+  };
+  $('calendar').setAttribute('role','group');enter();
+ }
+ function changeLanguage(){
+  if(!active)return;
+  const again=reading;header();
+  if(recordingBeat){reset();return}
+  if(again){reset();read();return}
+  desk();
+  if(waitingAnswer)tell('自己再选三个音弹给小满听！','Choose three notes for Milo!');
+  else if(!busy)taskHint()
+ }
+ return {boot,changeLanguage,reset,practice,get active(){return active},get speaking(){return reading}}
+})();
+
+let take=[],recording=false,recordAt=0,recordTimeout;
+function recordKey(item){
+ if(!recording)return;
+ const t=ctx.currentTime-recordAt;
+ if(t>30||take.length>=260){endTake();return}
+ const ev={n:item.n,t,d:.45};take.push(ev);item.event=ev;
+ say('正在记下第 '+take.length+' 个音。点「完成」后可以回放。');
+}
+function endTake(){
+ recording=false;clearTimeout(recordTimeout);
+ if(mode===5)freeButtons()
+}
+function freeButtons(){
+ $('actions').replaceChildren();$('extra').replaceChildren();
+ if(recording){act('完成','stop',endTake,'primary');say('轻点琴键吧。只记琴键，不录外面的声音。');return}
+ pup.freeControls();
+ act(take.length?'重新录制':'录下琴键','rec',()=>{
+  if(!unlock())return;
+  take=[];recordAt=ctx.currentTime;recording=true;freeButtons();recordTimeout=setTimeout(endTake,30000)
+ },'','record');
+ const play=act('回放','play',()=>{
+  if(!take.length||busy||!unlock())return;
+  busy=true;$('actions').replaceChildren();act('停止','stop',()=>{cancel();freeButtons()},'primary');
+  say('听听你刚才的演奏。','ok');
+  const t0=ctx.currentTime+.09;let total=0;
+  take.forEach(({n,t,d})=>{
+   t-=take[0].t;d=Math.min(4,d);
+   tone(n,t0+t,d);later(90+t*1e3,()=>light(n,d*1000));total=Math.max(total,t+d)
+  });
+  later(350+total*1000,()=>{busy=false;freeButtons()})
+ },'','replay');play.disabled=!take.length;
+ say(take.length?'记下了 '+take.length+' 个音。新的录制会替换这一次。':'可以用两根手指一起弹，也可以从左往右滑。')
+}
+function free(){
+ heading('这次，你当小老师','连弹几个音，点「小满学我」。它能跟着节奏记住六个音。');
+ keyboard(48,15);keyTools();freeButtons()
+}
+function journal(posture=false){
+ if(!recording&&busy){cancel();if(!state.won)render()}
+ if(recording)endTake();
+ for(let id of Array.from(held.keys()))release(id);
+ refreshDay();const sheet=$('sheet');$('shade').hidden=false;
+ let days='';
+ for(let i=6;i>=0;i--){
+  let d=new Date();d.setDate(d.getDate()-i);const k=dayKey(d),num=saved[k]?.done.length||0;
+  days+='<div class="'+(!i?'today':'')+'">'+(i?(d.getMonth()+1)+'/'+d.getDate():'今天')+'<br><b>'+num+' ★</b></div>'
+ }
+ sheet.innerHTML='<h2>'+(posture?'陪她一起看手型':'我的练习册')+'<button id="close" aria-label="关闭">'+icon('close')+'</button></h2>'+
+ (posture?'<div class="posture" style="height:min(28vh,250px);margin-top:15px"></div><p>① 坐稳，双脚有支撑。让肩膀落下来，手腕自然延续前臂的方向。</p><p>② 手放在膝盖上，记住松松的弧度。移到桌面，指关节自然弯曲，拇指侧面轻触。</p><p>③ 让她弹给你看。只观察一个细节，比如有没有耸肩。手小就逐个移动，不要硬撑，不舒服就停。</p><small>图是动作参考。屏幕只知道按了哪里，不能判断用了哪根手指、手型或力度。</small>':
+ '<div class="days">'+days+'</div><p>今天点亮 <b>'+day.done.length+' / 5</b> 颗星。'+(day.tries?'独立一次完成 '+day.first+' / '+day.tries+' 道互动题。':'每练完一站就能点亮一颗星。')+'</p><p>一天练 5～10 分钟，累了就歇会儿。先听、再拍、放松手，最后弹一个自己的回声。练完两个完整练习日，下一天会有新变化。</p><div class="row" id="shortcuts"></div><p><label>琴声音量　<input type="range" style="width:55%;vertical-align:middle" min="0.05" max="1" step=".05" value="'+volume+'" id="vol"></label></p><small>用 iPad 横屏，推荐外放。没声音时关静音、检查媒体音量，再试音。记录'+(storeOK?'只保存在当前浏览器，清除网站数据会重置。':'暂时仅在本次打开时有效。')+'不需要相机、麦克风或账号。</small><small style="margin-top:10px">琴音来自 <a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html" target="_blank" rel="noopener noreferrer">FreePats Upright Piano KW</a> · CC0</small>');
+ $('close').onclick=hideSheet;$('close').focus();
+ if(posture)return;
+ btn('shortcuts','小满相册','album',()=>pup.openBook(),'','openAlbum');
+ btn('shortcuts','重练本站','redo',()=>{hideSheet();start(mode)});
+ btn('shortcuts','手型提示','hand',()=>journal(true));
+ btn('shortcuts','试音','sound',()=>tone(60,null,.62));
+ $('vol').oninput=e=>{volume=+e.target.value;if(master)master.gain.value=volume};
+ $('vol').onchange=()=>tone(60,null,.48)
+}
+function hideSheet(){$('shade').hidden=true}
+$('shade').onclick=e=>{if(e.target===$('shade'))hideSheet()};
+$('logBtn').onclick=()=>journal();
+$('nav').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const m=+b.dataset.mode;if(m===mode)return;
+ if(recording)endTake();start(m)
+};
+const codes=['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote'];
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape')hideSheet();
+ if(!$('shade').hidden||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.code==='Space'&&state.tap){e.preventDefault();state.tap();return}
+ const idx=codes.indexOf(e.code);
+ if(idx>=0&&board.classList.contains('keys')){
+  const k=all('.key:not(.black)')[idx];if(k)press(+k.dataset.n,e.code)
+ }
+});
+window.addEventListener('keyup',e=>release(e.code));
+function pause(){
+ for(let id of Array.from(held.keys()))release(id);
+ if(recording)endTake();
+ if(document.hidden){const interrupted=busy;cancel();if(interrupted&&!state.won)render()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else nav()});window.addEventListener('blur',pause);
+for(let i=0;i<27;i++){
+ const el=document.createElement('i');el.textContent=i%5===0?'✧':'✦';
+ el.style.cssText='font-size:'+(5+Math.cos(i)*2+i%6)+'px;left:'+(i*37.6%98)+'%;top:'+(i*13.8%56)+'%;animation-delay:-'+(.71*i)+'s';$('sky').append(el)
+}
+refreshDay();mode=[0,1,2,3,4].find(i=>!day.done.includes(i))??0;
+if(typeof tutor!=='undefined'){language.boot();tutor.boot()}else render()
+if(typeof voicePack!=='undefined')document.getElementById('welcome')?.remove()
+</script>
+<script src="./offline.js"></script></html>
